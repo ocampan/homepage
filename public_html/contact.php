@@ -1,0 +1,132 @@
+<?php
+$pageTitle = 'Contact Me';
+$pageDescription = 'Contact';
+include 'inc/loader.php';
+
+// Process Contact Form
+if (isset($_GET['do'])) {
+    if (file_exists('config/recaptcha.php')) {
+        // Check that Google captcha is correct
+        $captcha = $_POST['g-recaptcha-response'];
+        define('recaptcha', true);
+        include('config/recaptcha.php');
+        if (!isset($captchaSecret)) {
+            exit(1);
+        }
+        try {
+            $captchaResponse = json_decode(file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=$captchaSecret&response=$captcha"), true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException $e) {
+            exit(1);
+        }
+    } else {
+        $captchaResponse['success'] = true;
+    }
+
+    // Captcha Success, process the contact form
+    if ($captchaResponse['success'] === true) {
+
+        $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
+        $email = strtolower(filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $_SESSION['messages'] = '<div class="alert alert-danger text-center"><a href="#" class="close" data-dismiss="alert">&times;</a>Error: ' . $email . ' is not a valid email</div>';
+            header("Location: /contact");
+            die;
+        }
+        $post_subject = filter_input(INPUT_POST, 'subject', FILTER_SANITIZE_STRING);
+        $subject = 'Contact Form Submission - ' . $post_subject;
+        $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
+
+        $message = '<p><strong>You have received a new message from:</strong> <a href="mailto:' . $email . '?subject=' . $post_subject . '">' . $name . ' &lt;' . $email . '&gt;</a></p><p>' . $message . '</p>';
+
+        // Mail it
+        $to = 'max@maxtpower.com';
+        $headers = 'MIME-Version: 1.0' . PHP_EOL;
+        $headers .= 'Content-type: text/html; charset=iso-8859-1' . PHP_EOL;
+        $headers .= 'From: ' . $name . ' <' . $email . '>' . PHP_EOL;
+        $headers .= 'X-Mailer: maxtpower.com' . PHP_EOL;
+        $headers .= 'Reply-to: ' . $name . ' <' . $email . '>' . PHP_EOL;
+
+        $messageHeader = "<html><head><title>$subject</title></head><body>";
+        $messageFooter = '</body></html>';
+        $message = $messageHeader . $message . $messageFooter;
+
+        // Make it so
+        mail($to, $subject, $message, $headers);
+
+        // Display message
+        $_SESSION['messages'] = '<div class="alert alert-success text-center"></a>Success: Message Sent</div>';
+        header("Location: /");
+    } else {
+        $_SESSION['messages'] = '<div class="alert alert-danger text-center">Error: Invalid captcha on contact form</div>';
+        header("Location: /contact");
+    }
+    die;
+} else {
+    include 'inc/header.php';
+    include 'inc/nav.php';
+    ?>
+    <section class="container page-start">
+        <div class="row">
+            <div class="col">
+                <h1 class="page-header text-center">Contact Maxwell Power</h1>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-8 mx-auto contact text-center">
+                <form name="message" id="recaptcha-form" action="/contact?do" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text"
+                               class="form-control" name="name" id="name" placeholder="Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" class="form-control" name="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea rows="10" cols="100" class="form-control" name="message" id="message"
+                                  placeholder="Message"
+                                  required></textarea>
+                    </div>
+                    <?php
+                    if (file_exists('config/recaptcha.php')) {
+                        ?>
+                        <button type="submit" class="margin-top-05 btn btn-outline-success g-recaptcha"
+                                data-sitekey="6LcHoWgUAAAAAI0sgzkIZDKgNKdR5i_cTBUXaL6V" data-callback="onSubmit"><i
+                                    class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        <?php
+                    } else {
+                        ?>
+                        <button type="submit" class="margin-top-05 btn btn-outline-success"><i
+                                    class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        <?php
+                    }
+                    ?>
+                </form>
+            </div>
+        </div>
+    </section>
+    <?php
+    if (file_exists('config/recaptcha.php')) {
+        ?>
+        <script>
+            function onSubmit(token) {
+                document.getElementById("recaptcha-form").submit();
+            }
+        </script>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        <?php
+    }
+
+    // Get footer
+    include('inc/footer.php');
+}

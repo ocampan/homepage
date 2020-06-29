@@ -1,0 +1,188 @@
+stages:
+  - lint
+  - secure
+  - build
+  - staging
+  - control
+  - production
+
+lint:php8.0:
+  image: php:8.0-rc-cli
+  stage: lint
+  script:
+    - find . -name \*.php -exec php -l "{}" \;
+  allow_failure: true
+
+lint:php7.4:
+  image: php:7.4-cli
+  stage: lint
+  script:
+    - find . -name \*.php -exec php -l "{}" \;
+
+lint:php7.3:
+  image: php:7.3-cli
+  stage: lint
+  script:
+    - find . -name \*.php -exec php -l "{}" \;
+
+sast:phpstan:
+  image:
+    name: phpstan/phpstan
+    entrypoint: [""]
+  stage: secure
+  script:
+    - phpstan analyse --level max public_html/ | tee phpstan.txt
+  artifacts:
+    when: on_failure
+    paths:
+      - phpstan.txt
+    expire_in: 2 weeks
+  allow_failure: true
+
+sast:noverify:
+  image: golang:alpine
+  stage: secure
+  before_script:
+    - apk update && apk add git
+    - go get -u github.com/VKCOM/noverify
+  script:
+    - noverify -cache-dir=/tmp/cache/noverify public_html/ | tee noverify.txt
+  artifacts:
+    when: on_failure
+    paths:
+      - noverify.txt
+    expire_in: 2 weeks
+  allow_failure: true
+
+sast:secrets:
+  image:
+    name: zricethezav/gitleaks
+    entrypoint: [""]
+  stage: secure
+  script:
+    - gitleaks --repo-path=$PWD --verbose --pretty --repo-config --report=leaks.json
+  artifacts:
+    when: on_failure
+    paths:
+      - leaks.json
+    expire_in: 2 weeks
+  allow_failure: true
+
+build:docker:
+  image: docker:stable
+  stage: build
+  variables:
+    DOCKER_CLI_EXPERIMENTAL: enabled
+    BUILDX_PLATFORM: linux/amd64,linux/arm64
+    BUILDX_VERSION: 0.4.1
+  services:
+    - name: docker:stable-dind
+      command: ["--experimental"]
+  before_script:
+    - mkdir -p $HOME/.docker/cli-plugins/
+    - wget -O $HOME/.docker/cli-plugins/docker-buildx https://github.com/docker/buildx/releases/download/v0.4.1/buildx-v${BUILDX_VERSION}.linux-amd64
+    - chmod a+x $HOME/.docker/cli-plugins/docker-buildx
+    - docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+    - docker buildx create --use --driver docker-container --name custom --platform=${BUILDX_PLATFORM}
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker buildx build -t $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:latest -t $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA --platform ${BUILDX_PLATFORM} --push .
+  dependencies: []
+
+deploy:staging:
+  image: alpine:latest
+  stage: staging
+  environment:
+    name: staging
+    url: https://staging.maxtpower.com
+  before_script:
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan "$SSH_SERVER" >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh "$SSH_USERNAME_STAGING"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  dependencies: []
+
+deploy:production:
+  image: alpine:latest
+  stage: production
+  environment:
+    name: production
+    url: https://www.maxtpower.com
+  before_script:
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan "$SSH_SERVER" >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh "$SSH_USERNAME"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
+      when: manual
+  dependencies: []
+
+code_quality:
+  stage: control
+  image: docker:19.03.8
+  allow_failure: true
+  services:
+    - docker:19.03.8-dind
+  variables:
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+    CODE_QUALITY_IMAGE: "registry.gitlab.com/gitlab-org/ci-cd/codequality:latest"
+  script:
+    - |
+      if ! docker info &>/dev/null; then
+        if [ -z "$DOCKER_HOST" -a "$KUBERNETES_PORT" ]; then
+          export DOCKER_HOST='tcp://localhost:2375'
+        fi
+      fi
+    - docker pull --quiet "$CODE_QUALITY_IMAGE"
+    - docker run
+      --env SOURCE_CODE="$PWD"
+      --volume "$PWD":/code
+      --volume /var/run/docker.sock:/var/run/docker.sock
+      "$CODE_QUALITY_IMAGE" /code
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
+    expire_in: 2 weeks
+  dependencies: []
+  rules:
+    - if: '$CODE_QUALITY_DISABLED'
+      when: never
+    - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH'
+
+performance:sitespeed:
+  stage: control
+  image: docker:git
+  variables:
+    URL: https://staging.maxtpower.com
+  services:
+    - docker:stable-dind
+  script:
+    - mkdir gitlab-exporter
+    - wget -O ./gitlab-exporter/index.js https://gitlab.com/gitlab-org/gl-performance/raw/master/index.js
+    - mkdir sitespeed-results
+    - docker run --shm-size=1g --rm -v "$(pwd)":/sitespeed.io sitespeedio/sitespeed.io:latest --plugins.add ./gitlab-exporter --outputFolder sitespeed-results $URL
+    - mv sitespeed-results/data/performance.json performance.json
+  allow_failure: true
+  artifacts:
+    paths:
+      - sitespeed-results/
+    reports:
+      performance: performance.json
+    expire_in: 2 weeks
+  needs: ["deploy:staging"]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
