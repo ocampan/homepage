@@ -1,4 +1,3 @@
-FROM php:7.4-apache
-MAINTAINER Maxwell Power <max@maxtpower.com>
-RUN a2enmod rewrite
+FROM maxtpower/phpdev
+LABEL maintainer="max@maxtpower.com"
 COPY public_html/ /var/www/html/
