@@ -9,7 +9,10 @@ if (isset($_GET['do'])) {
         // Check that Google captcha is correct
         $captcha = $_POST['g-recaptcha-response'];
         define('recaptcha', true);
-        include('config/recaptcha.php');
+        if (file_exists('config/recaptcha.php')) {
+            include('config/recaptcha.php');
+        }
+
         if (!isset($captchaSecret)) {
             exit(1);
         }

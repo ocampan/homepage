@@ -12,18 +12,19 @@
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
                 </li>
-                <li class="<?= ($_SERVER['PHP_SELF'] === '/blog.php') ? 'nav-item active' : 'nav-item'; ?>">
-                    <a class="nav-link" href="/blog"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a>
-                </li>
+                <?php if ($_SERVER['PHP_SELF'] === '/blog/index.php') { ?>
+                    <li class="<?= /*($_SERVER['PHP_SELF'] === '/blog/index.php') ? 'nav-item active' : 'nav-item';*/
+                    'nav-item active' ?>">
+                        <a class="nav-link" href="/blog"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a>
+                    </li>
+                <?php } ?>
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/portfolio.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/portfolio"><i class="fas fa-briefcase" aria-hidden="true"></i>
-                        Projects</a>
+                        Portfolio</a>
                 </li>
-                <?php if ($_SERVER['PHP_SELF'] === '/resume.php') { ?>
-                <li class="<?= /*($_SERVER['PHP_SELF'] === '/resume.php') ? 'nav-item active' : 'nav-item';*/'nav-item active' ?>">
+                <li class="<?= ($_SERVER['PHP_SELF'] === '/resume.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/resume"><i class="fas fa-file" aria-hidden="true"></i>
                         Resume</a>
-                    <?php } ?>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="//www.ghwx.ca"><i class="fas fa-sun" aria-hidden="true"></i>

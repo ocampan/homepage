@@ -34,11 +34,9 @@ $educationDetails = [
                 <h1 class="page-header text-center">Resume</h1>
             </div>
         </div>
-
         <hr>
-
         <!-- Skills -->
-        <div id="skills">
+        <section id="skills" class="skills">
             <div class="row">
                 <div class="col">
                     <h2>Skills</h2>
@@ -63,8 +61,7 @@ $educationDetails = [
                         Wireless, IPv6), XMPP, Microsoft Lync, Cisco, pfSense</p>
                 </div>
             </div>
-        </div>
-
+        </section>
         <!-- Experience -->
         <div id="experience" class="topBorder">
             <div class="row">

@@ -28,7 +28,7 @@ include 'inc/nav.php';
                     <i class="fab fa-twitter fa-3x"></i>
                 </a>
                 <a class="btn btn-large btn-secondary" target="_blank" href="https://www.pinterest.com/maxtpower"
-                   title="Twitter">
+                   title="Pinterest">
                     <i class="fab fa-pinterest fa-3x"></i>
                 </a>
                 <a class="btn btn-large btn-secondary" target="_blank" href="https://www.linkedin.com/in/maxwellpower"
@@ -59,9 +59,12 @@ include 'inc/nav.php';
                             class="fab fa-dropbox fa-3x"></i>
                 </a>
             </div>
-            <div class="margin-top-05" id="payment_links">
+            <div id="payment_links" class="margin-top-05">
                 <a class="btn btn-lg btn-secondary" target="_blank" href="https://www.buymeacoffee.com/maxp"
-                    title="Buy Me a Coffee"> <i class="fas fa-coffee"></i>
+                   title="Buy Me a Coffee"> <i class="fas fa-coffee"></i>
+                </a>
+                <a class="btn btn-lg btn-secondary" target="_blank" href="https://www.patreon.com/maxtpower"
+                   title="Patreon"> <i class="fab fa-patreon"></i>
                 </a>
                 <a class="btn btn-large btn-secondary" target="_blank" href="https://www.paypal.me/maxtpower"
                    title="PayPal"> <i class="fab fa-cc-paypal fa-2x"></i>
@@ -79,8 +82,8 @@ include 'inc/nav.php';
     </header>
 
     <!-- About -->
-    <div class="container">
-        <section id="about" class="about">
+    <section id="about" class="about bg-light">
+        <div class="container">
             <div class="row">
                 <div class="col text-center">
                     <h3>Highly organized and talented professional with more than 15 years of Information Technology and
@@ -97,7 +100,8 @@ include 'inc/nav.php';
                         deadlines, and effectively evaluate problems and generate solutions.</p>
                 </div>
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
+
 <?php
 include 'inc/footer.php';

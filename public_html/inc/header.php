@@ -5,14 +5,18 @@ if (!isset($pageTitle)) {
     $pageTitle = 'Maxwell Power - Full Stack Developer';
 }
 if (!isset($pageDescription)) {
-    $pageDescription =  'Personal Website of';
+    $pageDescription = 'Personal Website of';
 }
 
 ?>
-
+<!--
+“All our dreams can come true, if we have the courage to pursue them.” – Walt Disney
+-->
 <!DOCTYPE html>
 <html lang="en-ca">
 <head>
+    <title><?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power'; ?></title>
+
     <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
     <meta name="handheldfriendly" content="true">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.5">
@@ -23,18 +27,17 @@ if (!isset($pageDescription)) {
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Personal Website of Maxwell Power">
-    <meta property="og:title" content="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power - Full Stack Developer'; ?>">
+    <meta property="og:title"
+          content="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power - Full Stack Developer'; ?>">
     <meta property="og:description" content="<?= "$pageDescription $pageDescriptionAppend"; ?>">
     <meta property="og:url" content="https://www.maxtpower.com">
     <meta property="og:image"
-          content="https://www.maxtpower.com/img/share.jpg">
+          content="https://www.maxtpower.com/img/share.png">
 
     <?php if ($_SERVER['PHP_SELF'] === '/index.php') { ?>
         <!-- Pintrest -->
         <meta name="p:domain_verify" content="a617f40221c9488a19cc85fbaf8676b9"/>
     <?php } ?>
-
-    <title><?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power'; ?></title>
 
     <!-- CSS -->
     <link href="../css/bootstrap.min.css" rel="stylesheet">
@@ -42,6 +45,13 @@ if (!isset($pageDescription)) {
     <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link href="../css/cover.css" rel="stylesheet">' : null; ?>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CLuckiest+Guy%7CJosefin+Sans:700%7CPoppins"
           rel="stylesheet">
+
+    <!-- favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="../img/favicon/site.webmanifest">
+
     <?php if ($_SERVER['PHP_SELF'] === '/index.php') { ?>
         <!-- Structured Data -->
         <script type="application/ld+json">
@@ -52,6 +62,9 @@ if (!isset($pageDescription)) {
                 "description": "<?= "$pageDescription $pageDescriptionAppend"; ?>",
                 "url": "https://www.maxtpower.com"
             }
+
+
+
 
         </script>
         <script type="application/ld+json">
@@ -138,6 +151,7 @@ if (!isset($pageDescription)) {
                 ],
                 "height": "71 inches"
             }
-        </script><?php } ?>
+        </script>
+    <?php } ?>
 </head>
 <body>
