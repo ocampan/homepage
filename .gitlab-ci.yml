@@ -73,8 +73,6 @@ build:container:
   stage: build
   variables:
     DOCKER_CLI_EXPERIMENTAL: enabled
-    BUILDX_PLATFORM: linux/amd64,linux/arm64,linux/386,linux/arm/v7,linux/arm/v6
-    BUILDX_VERSION: 0.4.1
   services:
     - name: docker:stable-dind
       command: ["--experimental"]
@@ -116,6 +114,28 @@ deploy:staging:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   dependencies: []
 
+deploy:productionB:
+  image: alpine:latest
+  stage: production
+  environment:
+    name: production_b
+    url: https://www.maxtpower.com
+  before_script:
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan "$SSH_SERVER" >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh "$SSH_USERNAME"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
+      when: manual
+  dependencies: []
+  
+
 deploy:production:
   image: alpine:latest
   stage: production
@@ -134,6 +154,7 @@ deploy:production:
     - ssh "$SSH_USERNAME"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
   rules:
     - if: '$CI_COMMIT_BRANCH == "master"'
+      when: manual
   dependencies: []
 
 code_quality:
