@@ -114,7 +114,28 @@ deploy:staging:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   dependencies: []
 
-deploy:production:
+deploy:productionB:
+  image: alpine:latest
+  stage: production
+  environment:
+    name: production_b
+    url: https://www.maxtpower.com
+  before_script:
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan "$SSH_SERVER" >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh "$SSH_USERNAME"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  dependencies: []
+  when: manual
+
+  deploy:production:
   image: alpine:latest
   stage: production
   environment:
@@ -133,6 +154,7 @@ deploy:production:
   rules:
     - if: '$CI_COMMIT_BRANCH == "master"'
   dependencies: []
+  when: manual
 
 code_quality:
   stage: control
