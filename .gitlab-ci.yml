@@ -132,10 +132,11 @@ deploy:productionB:
     - ssh "$SSH_USERNAME"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
   rules:
     - if: '$CI_COMMIT_BRANCH == "master"'
+      when: manual
   dependencies: []
-  when: manual
+  
 
-  deploy:production:
+deploy:production:
   image: alpine:latest
   stage: production
   environment:
@@ -153,8 +154,8 @@ deploy:productionB:
     - ssh "$SSH_USERNAME"@"$SSH_SERVER" "git fetch && git reset --hard origin/master"
   rules:
     - if: '$CI_COMMIT_BRANCH == "master"'
+      when: manual
   dependencies: []
-  when: manual
 
 code_quality:
   stage: control
