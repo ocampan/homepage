@@ -35,6 +35,11 @@ if (isset($_GET['do'])) {
             header("Location: /contact");
             die;
         }
+        if ($_POST['captcha']) {
+            $_SESSION['messages'] = '<div class="alert alert-warning text-center"></a>Success: Message Sent</div>';
+            header("Location: /");
+            die;
+        }
         $post_subject = filter_input(INPUT_POST, 'subject', FILTER_SANITIZE_STRING);
         $subject = 'Contact Form Submission - ' . $post_subject;
         $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
@@ -97,6 +102,11 @@ if (isset($_GET['do'])) {
                         <textarea rows="10" cols="100" class="form-control" name="message" id="message"
                                   placeholder="Message"
                                   required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label hidden for="subject">Captcha:</label>
+                        <input type="text" class="form-control" name="captcha" id="captcha" placeholder="captcha"
+                               hidden>
                     </div>
                     <?php
                     if (file_exists('config/recaptcha.php')) {
