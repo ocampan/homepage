@@ -42,7 +42,7 @@ if (isset($_GET['do'])) {
         }
         $post_subject = filter_input(INPUT_POST, 'subject', FILTER_SANITIZE_STRING);
         $subject = 'Contact Form Submission - ' . $post_subject;
-        $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
+        $message = htmlentities(filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING));
 
         $message = '<p><strong>You have received a new message from:</strong> <a href="mailto:' . $email . '?subject=' . $post_subject . '">' . $name . ' &lt;' . $email . '&gt;</a></p><p>' . $message . '</p>';
 

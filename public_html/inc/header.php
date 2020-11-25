@@ -43,7 +43,7 @@ if (!isset($pageDescription)) {
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/default.css" rel="stylesheet">
     <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link href="../css/cover.css" rel="stylesheet">' : null; ?>
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CLuckiest+Guy%7CJosefin+Sans:700%7CPoppins"
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins"
           rel="stylesheet">
 
     <!-- favicons -->
