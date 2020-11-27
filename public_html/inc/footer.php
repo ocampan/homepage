@@ -1,21 +1,4 @@
 <!-- Footer -->
-<!-- JS -->
-<script src="../js/jquery.min.js"></script>
-<script src="../js/bootstrap.min.js"></script>
-<script src="../js/all.min.js"></script>
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-16593473-1"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-    gtag('config', 'UA-16593473-1');
-</script>
 
 <footer class="container-fluid margin-top-05 bg-secondary">
     <div id="footer_nav_links" class="row">
@@ -122,6 +105,25 @@
     </div>
 
 </footer>
+
+<!-- JS -->
+<script src="../js/jquery/jquery.min.js"></script>
+<script src="../js/bootstrap/bootstrap.min.js"></script>
+<script src="../js/fontawesome/all.min.js"></script>
+<script src="../js/instantpage/instantpage.js"></script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-16593473-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+    gtag('config', 'UA-16593473-1');
+</script>
 
 </body>
 </html>

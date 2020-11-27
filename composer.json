@@ -1,0 +1,99 @@
+{
+  "name": "maxwellpower/homepage",
+  "description": "Personal Website of Maxwell Power",
+  "license": "No License",
+  "type": "project",
+  "keywords": [
+    "website",
+    "homepage",
+    "Maxwell Power"
+  ],
+  "homepage": "https://www.maxtpower.com",
+  "readme": "README.md",
+  "authors": [
+    {
+      "name": "Maxwell Power",
+      "email": "max@maxtpower.com",
+      "homepage": "https://www.maxtpower.com",
+      "role": "Owner"
+    }
+  ],
+  "repositories": [
+    {
+      "type": "package",
+      "package": {
+        "name": "instantpage/instant.page",
+        "version": "5.1.0",
+        "dist": {
+          "url": "https://github.com/instantpage/instant.page/archive/v5.1.0.zip",
+          "type": "zip"
+        }
+      }
+    }
+  ],
+  "require": {
+    "php": "~7.3",
+    "twbs/bootstrap": "~4",
+    "fortawesome/font-awesome": "~5",
+    "components/jquery": "~3",
+    "instantpage/instant.page": "~5",
+    "ext-mysqli": "*",
+    "ext-json": "*",
+    "ext-curl": "*"
+  },
+  "require-dev": {
+    "dprevite/lint": "~1"
+  },
+  "scripts": {
+    "post-update-cmd": [
+      "rm -rf ./public_html/css/bootstrap/*",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.css ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.css.map ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.min.css ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.min.css.map ./public_html/css/bootstrap",
+      "rm -rf ./public_html/js/bootstrap/*",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.js ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.js.map ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.min.js ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.min.js.map ./public_html/js/bootstrap",
+      "rm -rf ./public_html/js/fontawesome/*",
+      "cp ./vendor/fortawesome/font-awesome/js/all.js ./public_html/js/fontawesome",
+      "cp ./vendor/fortawesome/font-awesome/js/all.min.js ./public_html/js/fontawesome",
+      "rm -rf ./public_html/js/jquery/*",
+      "cp ./vendor/components/jquery/jquery.js ./public_html/js/jquery",
+      "cp ./vendor/components/jquery/jquery.min.js ./public_html/js/jquery",
+      "cp ./vendor/components/jquery/jquery.min.map ./public_html/js/jquery",
+      "rm -rf ./public_html/js/instantpage/*",
+      "cp ./vendor/instantpage/instant.page/instantpage.js ./public_html/js/instantpage"
+    ],
+    "post-install-cmd": [
+      "rm -rf ./public_html/css/bootstrap",
+      "mkdir -p ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.css ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.css.map ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.min.css ./public_html/css/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/css/bootstrap.min.css.map ./public_html/css/bootstrap",
+      "rm -rf ./public_html/js/bootstrap",
+      "mkdir -p ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.js ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.js.map ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.min.js ./public_html/js/bootstrap",
+      "cp ./vendor/twbs/bootstrap/dist/js/bootstrap.min.js.map ./public_html/js/bootstrap",
+      "rm -rf ./public_html/js/fontawesome",
+      "mkdir -p ./public_html/js/fontawesome",
+      "cp ./vendor/fortawesome/font-awesome/js/all.js ./public_html/js/fontawesome",
+      "cp ./vendor/fortawesome/font-awesome/js/all.min.js ./public_html/js/fontawesome",
+      "rm -rf ./public_html/js/jquery",
+      "mkdir -p ./public_html/js/jquery",
+      "cp ./vendor/components/jquery/jquery.js ./public_html/js/jquery",
+      "cp ./vendor/components/jquery/jquery.min.js ./public_html/js/jquery",
+      "cp ./vendor/components/jquery/jquery.min.map ./public_html/js/jquery",
+      "rm -rf ./public_html/js/instantpage",
+      "mkdir -p ./public_html/js/instantpage",
+      "cp ./vendor/instantpage/instant.page/instantpage.js ./public_html/js/instantpage"
+    ],
+    "test": [
+      "php ./vendor/bin/lint ./src"
+    ]
+  }
+}

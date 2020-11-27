@@ -1,7 +1,6 @@
 User-agent: *
 Disallow: /icon/
 Disallow: /stats/
-Disallow: /tree/
 Disallow: /tools/
 Disallow: /awstats-icon
 Disallow: /awstatsicons

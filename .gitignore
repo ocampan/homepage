@@ -36,3 +36,4 @@ public_html/stats/
 public_html/icon/
 public_html/config/recaptcha.php
 recaptcha.php
+vendor/

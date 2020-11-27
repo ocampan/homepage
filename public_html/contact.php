@@ -35,7 +35,7 @@ if (isset($_GET['do'])) {
             header("Location: /contact");
             die;
         }
-        if ($_POST['captcha']) {
+        if ($_POST['company']) {
             $_SESSION['messages'] = '<div class="alert alert-warning text-center"></a>Success: Message Sent</div>';
             header("Location: /");
             die;
@@ -82,11 +82,15 @@ if (isset($_GET['do'])) {
         <hr>
         <div class="row">
             <div class="col-8 mx-auto contact text-center">
-                <form name="message" id="recaptcha-form" action="/contact?do" method="POST">
+                <form id="contact_form" name="message" id="recaptcha-form" action="/contact?do" method="POST">
                     <div class="form-group">
                         <label for="name">Your Name:</label>
                         <input type="text"
                                class="form-control" name="name" id="name" placeholder="Name">
+                    </div>
+                    <div class="form-group company">
+                        <label for="company">Company:</label>
+                        <input type="text" class="form-control" name="company" id="company" placeholder="company">
                     </div>
                     <div class="form-group">
                         <label for="email">Email Address:</label>
@@ -102,11 +106,6 @@ if (isset($_GET['do'])) {
                         <textarea rows="10" cols="100" class="form-control" name="message" id="message"
                                   placeholder="Message"
                                   required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label hidden for="subject">Captcha:</label>
-                        <input type="text" class="form-control" name="captcha" id="captcha" placeholder="captcha"
-                               hidden>
                     </div>
                     <?php
                     if (file_exists('config/recaptcha.php')) {
