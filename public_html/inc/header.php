@@ -32,7 +32,14 @@ if (!isset($pageDescription)) {
     <meta property="og:description" content="<?= "$pageDescription $pageDescriptionAppend"; ?>">
     <meta property="og:url" content="https://www.maxtpower.com">
     <meta property="og:image"
-          content="https://www.maxtpower.com/img/share.png">
+          content="https://www.maxtpower.com/img/share.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:description" content="<?= "$pageDescription $pageDescriptionAppend"; ?>">
+    <meta name="twitter:title"
+          content="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power - Full Stack Developer'; ?>">
+    <meta name="twitter:image" content="https://www.maxtpower.com/img/share.jpg">
 
     <?php if ($_SERVER['PHP_SELF'] === '/index.php') { ?>
         <!-- Pintrest -->
@@ -62,10 +69,6 @@ if (!isset($pageDescription)) {
                 "description": "<?= "$pageDescription $pageDescriptionAppend"; ?>",
                 "url": "https://www.maxtpower.com"
             }
-
-
-
-
         </script>
         <script type="application/ld+json">
             {

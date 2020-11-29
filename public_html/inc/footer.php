@@ -108,9 +108,9 @@
 
 <!-- JS -->
 <script src="../js/jquery/jquery.min.js"></script>
-<script src="../js/bootstrap/bootstrap.min.js"></script>
-<script src="../js/fontawesome/all.min.js"></script>
-<script src="../js/instantpage/instantpage.js"></script>
+<script defer src="../js/bootstrap/bootstrap.min.js"></script>
+<script async src="../js/fontawesome/all.min.js"></script>
+<script defer src="../js/instantpage/instantpage.js"></script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-16593473-1"></script>

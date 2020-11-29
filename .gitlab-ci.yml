@@ -1,4 +1,5 @@
 stages:
+  - test
   - lint
   - secure
   - build
@@ -189,3 +190,4 @@ code_quality:
       when: never
     - if: '$CI_COMMIT_BRANCH == "master"'
     - if: '$CI_COMMIT_BRANCH == "dev"'
+  needs: [ ]
