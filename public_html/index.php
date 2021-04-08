@@ -40,7 +40,7 @@ include 'inc/nav.php';
                                 <i class="fab fa-pinterest fa-3x"></i>
                             </button>
                             <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('ttps://www.linkedin.com/in/maxwellpower')"
+                                    onclick="window.open('https://www.linkedin.com/in/maxwellpower')"
                                     title="Linkedin">
                                 <i class="fab fa-linkedin fa-3x"></i>
                             </button>
@@ -99,6 +99,11 @@ include 'inc/nav.php';
                                     onclick="window.open('https://www.venmo.com/maxtpower')"
                                     title="Venmo">
                                 <i class="fas fa-money-bill fa-2x"></i>
+                            </button>
+                            <button type="button" class="btn btn-large btn-secondary"
+                                    onclick="window.open('https://www.blockchain.com/btc/address/13SPrxkZEuCs9kUhUq7KNKQGJ5Jdxf7n2S')"
+                                    title="Bitcoin">
+                                <i class="fab fa-bitcoin fa-2x"></i>
                             </button>
                             <button type="button" class="btn btn-large btn-secondary"
                                     onclick="window.open('https://www.amazon.ca/hz/wishlist/ls/3TN63GE5KZSLI')"
