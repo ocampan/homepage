@@ -126,14 +126,13 @@ include 'inc/nav.php';
                         Telecom experience.</h3>
                     <hr class="small">
                     <p class="lead">Offering technical expertise in the areas of data centres, IPv4 and IPv6 data
-                        networks,
-                        telecommunications and VoIP, storage, databases, application development, desktop and server
-                        hardware/software support.</p>
+                        networks, telecommunications and VoIP, storage, databases, application development, desktop and
+                        server hardware/software support.</p>
                     <p>Additional areas of expertise include delivering internal and external
                         technology projects, developing budgets and proposals, forecasting and planning, and disaster
-                        recovery. Results-driven leader with superior motivational skills and ability to work and manage
-                        collaboratively or independently. Proven ability to efficiently prioritize, consistently meet
-                        deadlines, and effectively evaluate problems and generate solutions.</p>
+                        recovery. Results-driven leader with superior motivational skills and the ability to work and
+                        manage collaboratively or independently. Proven ability to efficiently prioritize, consistently
+                        meet deadlines, and effectively evaluate problems and generate solutions.</p>
                 </div>
             </div>
         </div>
