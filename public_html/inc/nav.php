@@ -26,11 +26,12 @@
                         Resume</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="//www.ghwx.ca" target="_blank" data-instant><i class="fas fa-sun" aria-hidden="true"></i>
-                        Weather</a>
+                    <a class="nav-link" href="//www.ghwx.ca" target="_blank" rel="noopener" data-instant><i
+                                class="fas fa-sun" aria-hidden="true"></i> Weather</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/tree" target="_blank" data-instant><i class="fas fa-tree" aria-hidden="true"></i>
+                    <a class="nav-link" href="/tree" target="_blank" data-instant><i class="fas fa-tree"
+                                                                                     aria-hidden="true"></i>
                         Tree</a>
                 </li>
                 <li class="nav-item dropdown">
@@ -41,7 +42,8 @@
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <a class="dropdown-item" href="/tools/inverse.php"><i class="fas fa-calculator"></i> Inverse
                             Calc</a>
-                        <a class="dropdown-item" href="//subnet.mtp.xyz" target="_blank" data-instant><i class="fas fa-network-wired"></i>
+                        <a class="dropdown-item" href="//subnet.mtp.xyz" rel="noopener" target="_blank" data-instant><i
+                                    class="fas fa-network-wired"></i>
                             Subnet Cheat Sheet</a>
                     </div>
                 </li>

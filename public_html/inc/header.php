@@ -47,11 +47,30 @@ if (!isset($pageDescription)) {
     <?php } ?>
 
     <!-- CSS -->
-    <link href="../css/bootstrap/bootstrap.min.css" rel="stylesheet">
-    <link href="../css/default.css" rel="stylesheet">
-    <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link href="../css/cover.css" rel="stylesheet">' : null; ?>
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins"
-          rel="stylesheet">
+    <?php
+    if (isset($_SERVER['HTTP_USER_AGENT']) && stripos($_SERVER['HTTP_USER_AGENT'], "chrome") > 0) { ?>
+        <link rel="preload" href="../css/bootstrap/bootstrap.min.css" as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <link rel="preload" href="../css/default.css" as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link rel="preload" href="../css/cover.css" as="style"
+              onload="this.onload=null;this.rel=\'stylesheet\'">' : null; ?>
+        <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap" as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+            <link rel="stylesheet" href="../css/default.css">
+            <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link rel="stylesheet" href="../css/cover.css">' : null; ?>
+            <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap"
+                  rel="stylesheet">
+        </noscript>
+    <?php } else { ?>
+        <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+        <link rel="stylesheet" href="../css/default.css">
+        <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link rel="stylesheet" href="../css/cover.css">' : null; ?>
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap"
+              rel="stylesheet">
+    <?php } ?>
 
     <!-- favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="../img/favicon/apple-touch-icon.png">
@@ -69,6 +88,7 @@ if (!isset($pageDescription)) {
                 "description": "<?= "$pageDescription $pageDescriptionAppend"; ?>",
                 "url": "https://www.maxtpower.com"
             }
+
         </script>
         <script type="application/ld+json">
             {

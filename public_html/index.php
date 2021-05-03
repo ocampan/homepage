@@ -11,9 +11,10 @@ include 'inc/nav.php';
             <div class="col mx-auto">
                 <h1>I am:</h1>
                 <h2>Maxwell Power</h2>
-                <h3><a href="https://about.gitlab.com/job-families/sales/technical-account-manager" target="_blank">Technical
-                        Account Manager</a> @ <a href="https://about.gitlab.com" target="_blank"
-                                                 class="gitlab">GitLab</a>
+                <h3><a href="https://about.gitlab.com/job-families/sales/technical-account-manager" rel="noopener"
+                       target="_blank">Technical Account Manager</a> @ <a href="https://about.gitlab.com" rel="noopener"
+                                                                          target="_blank"
+                                                                          class="gitlab">GitLab</a>
                 </h3>
                 <h4>Full Stack Developer/Telecom Engineer/Champion of Customer Success</h4>
                 <div id="profile_links" class="row">
