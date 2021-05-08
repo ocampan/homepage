@@ -10,7 +10,7 @@ if (!isset($pageDescription)) {
 
 ?>
 <!--
-“All our dreams can come true, if we have the courage to pursue them.” – Walt Disney
+“The way to get started is to quit talking and begin doing.” – Walt Disney
 -->
 <!DOCTYPE html>
 <html lang="en-ca">
@@ -19,7 +19,7 @@ if (!isset($pageDescription)) {
 
     <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
     <meta name="handheldfriendly" content="true">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.5">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
           content="<?= "$pageDescription $pageDescriptionAppend"; ?>">
     <meta name="author" content="Maxwell Power">
@@ -106,7 +106,7 @@ if (!isset($pageDescription)) {
                 "familyName": "Power",
                 "alternateName": "Max Power",
                 "email": "hello@maxtpower.com",
-                "telephone": "(720)462-1214",
+                "telephone": "+1(855)268-2111",
                 "birthPlace": {
                     "@type": "Place",
                     "address": {
@@ -127,6 +127,7 @@ if (!isset($pageDescription)) {
                     "https://www.pinterest.com/maxtpower",
                     "https://www.instagram.com/maxwelltpower",
                     "https://gitlab.com/mpower",
+                    "https://gitlab.com/maxtpower",
                     "https://www.twitter.com/maxwelltpower",
                     "https://keybase.io/maxpower",
                     "https://www.buymeacoffee.com/maxp",
@@ -135,13 +136,19 @@ if (!isset($pageDescription)) {
                     "https://www.maxpower.co"
                 ],
                 "image": "https://www.maxtpower.com/img/profile.jpg",
-                "Description": "Full Stack Developer, Telecom Engineer, and Champion of Customer Success.",
+                "Description": "Full Stack Developer/Telecom Engineer/Champion of Customer Success",
                 "knowsAbout": [
                     "PHP",
                     "Linux",
+                    "NodeJS",
+                    "JavaScript",
+                    "Windows",
                     "Git",
                     "Telecom",
-                    "Customer Success"
+                    "Customer Success",
+                    "Project Management",
+                    "Account Management",
+                    "Customer Service"
                 ],
                 "jobTitle": "Technical Account Manager",
                 "worksFor": [
