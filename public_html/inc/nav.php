@@ -42,6 +42,8 @@
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <a class="dropdown-item" href="/tools/inverse.php"><i class="fas fa-calculator"></i> Inverse
                             Calc</a>
+                        <a class="dropdown-item" href="/tools/boc.php"><i class="fas fa-money-bill-wave"></i> BOC
+                            Rate</a>
                         <a class="dropdown-item" href="//subnet.mtp.xyz" rel="noopener" target="_blank" data-instant><i
                                     class="fas fa-network-wired"></i>
                             Subnet Cheat Sheet</a>

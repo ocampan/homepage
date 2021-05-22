@@ -1,8 +1,8 @@
 stages:
-  - test
   - lint
-  - secure
   - build
+  - test
+  - dast
   - staging
   - production
   - control
@@ -24,7 +24,7 @@ SAST:Phpstan:
   image:
     name: phpstan/phpstan
     entrypoint: [ "" ]
-  stage: secure
+  stage: lint
   script:
     - phpstan analyse --level max public_html/ | tee phpstan.txt
   artifacts:
@@ -36,7 +36,7 @@ SAST:Phpstan:
 
 SAST:Noverify:
   image: golang:alpine
-  stage: secure
+  stage: lint
   before_script:
     - apk update && apk add git
     - go get -u github.com/VKCOM/noverify
@@ -46,20 +46,6 @@ SAST:Noverify:
     when: on_failure
     paths:
       - noverify.txt
-    expire_in: 2 weeks
-  allow_failure: true
-
-SAST:Secrets:
-  image:
-    name: zricethezav/gitleaks
-    entrypoint: [ "" ]
-  stage: secure
-  script:
-    - gitleaks --repo-path=$PWD --verbose --pretty --repo-config --report=leaks.json
-  artifacts:
-    when: on_failure
-    paths:
-      - leaks.json
     expire_in: 2 weeks
   allow_failure: true
 
@@ -179,10 +165,13 @@ SITESPEED:Production:
 
 include:
   - template: Jobs/Code-Quality.gitlab-ci.yml
+  - template: Jobs/Code-Intelligence.gitlab-ci.yml
   - template: Security/Container-Scanning.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
   - template: Security/License-Scanning.gitlab-ci.yml
   - template: Security/SAST.gitlab-ci.yml
+  - template: Security/DAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
 
 code_quality:
   rules:
@@ -191,3 +180,11 @@ code_quality:
     - if: '$CI_COMMIT_BRANCH == "master"'
     - if: '$CI_COMMIT_BRANCH == "dev"'
   needs: [ ]
+
+dast:
+  variables:
+    DAST_WEBSITE: http://app
+    FF_NETWORK_PER_BUILD: "true"
+  services:
+    - name: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA
+      alias: app

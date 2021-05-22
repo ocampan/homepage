@@ -8,7 +8,7 @@ include '../inc/nav.php';
     <section id="calc" class="container page-start">
         <div class="row">
             <div class="col text-center">
-                <h1 class="page-header">Inverse Exchange Rate:</h1>
+                <h1 class="page-header">Inverse Exchange Rate</h1>
                 <p>A simple function to return the inverse of an exchange rate.</p>
             </div>
         </div>
@@ -19,7 +19,7 @@ include '../inc/nav.php';
             ?>
             <div class="row">
                 <div class="col-6 offset-3 mx-auto text-center">
-                    <p><strong>Result:</strong> <?= $result; ?></p>
+                    <p><strong>Inverse of <?=$rate; ?>:</strong><br><?= $result; ?></p>
                 </div>
             </div>
             <?php
@@ -29,7 +29,6 @@ include '../inc/nav.php';
                 <div class="col-6 offset-3 mx-auto">
                     <form name="calc" id="form" action="" method="POST">
                         <div class="form-group">
-                            <label class="bold">Base Rate:</label>
                             <input type="text" placeholder="Base Rate" class="form-control" name="rate" id="rate" required>
                         </div>
                         <button class="margin-top-05 btn btn-lg btn-success btn-block">
