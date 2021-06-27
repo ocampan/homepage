@@ -36,7 +36,7 @@ $educationDetails = [
         </div>
         <hr>
         <!-- Skills -->
-        <section id="skills" class="skills">
+        <section id="skills">
             <div class="row">
                 <div class="col">
                     <h2>Skills</h2>
@@ -63,7 +63,7 @@ $educationDetails = [
             </div>
         </section>
         <!-- Experience -->
-        <div id="experience" class="topBorder">
+        <section id="experience" class="topBorder">
             <div class="row">
                 <div class="col">
                     <h2>Professional Experience</h2>
@@ -88,10 +88,10 @@ $educationDetails = [
                     </div>
                 </div>
             <?php } ?>
-        </div>
+        </section>
 
         <!-- Education -->
-        <div id="education" class="topBorder">
+        <section id="education" class="topBorder">
             <div class="row">
                 <div class="col">
                     <h2>Education</h2>
@@ -116,10 +116,10 @@ $educationDetails = [
                     </div>
                 </div>
             <?php } ?>
-        </div>
+        </section>
 
         <!-- Additional Details -->
-        <div id="additional" class="topBorder">
+        <section id="additional" class="topBorder">
             <div class="row">
                 <div class="col">
                     <h2>Additional Details</h2>
@@ -144,7 +144,7 @@ $educationDetails = [
                     </ul>
                 </div>
             </div>
-        </div>
+        </section>
     </section>
 <?php
 include 'inc/footer.php';

@@ -18,9 +18,9 @@ include 'inc/nav.php';
             </div>
         </div>
         <div class="row">
-            <div class="col-4 mx-auto text-center">
+            <div class="col-3 mx-auto text-center">
                 <div class="card">
-                    <img class="card-img-top" src="img/portfolio/acuparse.png" alt="Acuparse">
+                    <img class="card-img-top img-fluid" src="img/portfolio/acuparse.png" alt="Acuparse">
                     <div class="card-body">
                         <h5 class="card-title">Acuparse</h5>
                         <p class="card-text">AcuRite Access/smartHUB and IP Camera Processing, Display, and Upload</p>

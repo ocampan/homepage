@@ -6,126 +6,134 @@ include 'inc/header.php';
 include 'inc/nav.php';
 ?>
     <!-- Cover -->
-    <header id="cover" class="cover container-fluid">
-        <div class="row text-vertical-center align-items-center">
-            <div class="col mx-auto">
-                <h1>I am:</h1>
-                <h2>Maxwell Power</h2>
-                <h3><a href="https://about.gitlab.com/job-families/sales/technical-account-manager" rel="noopener"
-                       target="_blank">Technical Account Manager</a> @ <a href="https://about.gitlab.com" rel="noopener"
-                                                                          target="_blank"
-                                                                          class="gitlab">GitLab</a>
-                </h3>
-                <h4>Full Stack Developer/Telecom Engineer/Champion of Customer Success</h4>
-                <div id="profile_links" class="row">
-                    <div class="col">
-                        <div class="btn-group flex-wrap" role="group" aria-label="Profile Links">
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.facebook.com/maxtpower')"
-                                    title="Facebook">
-                                <i class="fab fa-facebook fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.instagram.com/maxwelltpower')"
-                                    title="Instagram">
-                                <i class="fab fa-instagram fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.twitter.com/maxtpower')"
-                                    title="Twitter">
-                                <i class="fab fa-twitter fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.pinterest.com/maxtpower')"
-                                    title="Pinterest">
-                                <i class="fab fa-pinterest fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.linkedin.com/in/maxwellpower')"
-                                    title="Linkedin">
-                                <i class="fab fa-linkedin fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://github.com/maxwellpower')"
-                                    title="GitHub">
-                                <i class="fab fa-github fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://gitlab.com/mpower')"
-                                    title="GitLab">
-                                <i class="fab fa-gitlab fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://wa.me/17204621214')"
-                                    title="Whatsapp">
-                                <i class="fab fa-whatsapp fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://t.me/maxwelltpower')"
-                                    title="Telegram">
-                                <i class="fab fa-telegram fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://keybase.io/maxpower')"
-                                    title="Keybase">
-                                <i class="fab fa-keybase fa-3x"></i>
-                            </button>
-                            <button class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.dropbox.com/request/cuDlgUFhGEVj0l73YJ6U')"
-                                    title="Dropbox Upload">
-                                <i class="fab fa-dropbox fa-3x"></i>
-                            </button>
+    <header id="cover" class="cover">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <div class="row">
+                        <div class="col">
+                            <h1 class="display-1">I am:</h1>
+                            <h2 class="display-3">Maxwell Power</h2>
+                            <h3 class="display-5">Full Stack Developer/Telecom Engineer/Champion of Customer Success</h3>
+                            <h4 class="display-6"><a
+                                        href="https://about.gitlab.com/job-families/sales/technical-account-manager"
+                                        rel="noopener"
+                                        target="_blank">Technical Account Manager</a> @ <a
+                                        href="https://about.gitlab.com"
+                                        rel="noopener"
+                                        target="_blank">GitLab</a>
+                            </h4>
                         </div>
                     </div>
-                </div>
-                <div id="payment_links" class="margin-top-05 row">
-                    <div class="col">
-                        <div class="btn-group flex-wrap" role="group" aria-label="Payment Links">
-                            <button type="button" class="btn btn-lg btn-secondary"
-                                    onclick="window.open('https://www.buymeacoffee.com/maxp')"
-                                    title="Buy Me a Coffee">
-                                <i class="fas fa-coffee"></i>
-                            </button>
-                            <button type="button" class="btn btn-lg btn-secondary"
-                                    onclick="window.open('https://www.patreon.com/maxtpower')"
-                                    title="Patreon">
-                                <i class="fab fa-patreon"></i>
-                            </button>
-                            <button type="button" class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.paypal.me/maxtpower')"
-                                    title="PayPal">
-                                <i class="fab fa-cc-paypal fa-2x"></i>
-                            </button>
-                            <button type="button" class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.venmo.com/maxtpower')"
-                                    title="Venmo">
-                                <i class="fas fa-money-bill fa-2x"></i>
-                            </button>
-                            <button type="button" class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.blockchain.com/btc/address/13SPrxkZEuCs9kUhUq7KNKQGJ5Jdxf7n2S')"
-                                    title="Bitcoin">
-                                <i class="fab fa-bitcoin fa-2x"></i>
-                            </button>
-                            <button type="button" class="btn btn-large btn-secondary"
-                                    onclick="window.open('https://www.amazon.ca/hz/wishlist/ls/3TN63GE5KZSLI')"
-                                    title="Amazon Wish List">
-                                <i class="fab fa-amazon fa-2x"></i>
-                            </button>
+                    <div id="profile_links" class="row">
+                        <div class="col">
+                            <div class="btn-group flex-wrap" role="group" aria-label="Profile Links">
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.facebook.com/maxtpower')"
+                                        title="Facebook">
+                                    <i class="fab fa-facebook fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.instagram.com/maxwelltpower')"
+                                        title="Instagram">
+                                    <i class="fab fa-instagram fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.twitter.com/maxtpower')"
+                                        title="Twitter">
+                                    <i class="fab fa-twitter fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.pinterest.com/maxtpower')"
+                                        title="Pinterest">
+                                    <i class="fab fa-pinterest fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.linkedin.com/in/maxwellpower')"
+                                        title="Linkedin">
+                                    <i class="fab fa-linkedin fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://github.com/maxwellpower')"
+                                        title="GitHub">
+                                    <i class="fab fa-github fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://gitlab.com/mpower')"
+                                        title="GitLab">
+                                    <i class="fab fa-gitlab fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://wa.me/17204621214')"
+                                        title="Whatsapp">
+                                    <i class="fab fa-whatsapp fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://t.me/maxwelltpower')"
+                                        title="Telegram">
+                                    <i class="fab fa-telegram fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://keybase.io/maxpower')"
+                                        title="Keybase">
+                                    <i class="fab fa-keybase fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.dropbox.com/request/cuDlgUFhGEVj0l73YJ6U')"
+                                        title="Dropbox Upload">
+                                    <i class="fab fa-dropbox fa-3x"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="payment_links" class="mt-3 row">
+                        <div class="col">
+                            <div class="btn-group flex-wrap" role="group" aria-label="Payment Links">
+                                <button type="button" class="btn btn-lg btn-secondary"
+                                        onclick="window.open('https://www.buymeacoffee.com/maxp')"
+                                        title="Buy Me a Coffee">
+                                    <i class="fas fa-coffee"></i>
+                                </button>
+                                <button type="button" class="btn btn-lg btn-secondary"
+                                        onclick="window.open('https://www.patreon.com/maxtpower')"
+                                        title="Patreon">
+                                    <i class="fab fa-patreon"></i>
+                                </button>
+                                <button type="button" class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.paypal.me/maxtpower')"
+                                        title="PayPal">
+                                    <i class="fab fa-cc-paypal fa-2x"></i>
+                                </button>
+                                <button type="button" class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.venmo.com/maxtpower')"
+                                        title="Venmo">
+                                    <i class="fas fa-money-bill fa-2x"></i>
+                                </button>
+                                <button type="button" class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.blockchain.com/btc/address/13SPrxkZEuCs9kUhUq7KNKQGJ5Jdxf7n2S')"
+                                        title="Bitcoin">
+                                    <i class="fab fa-bitcoin fa-2x"></i>
+                                </button>
+                                <button type="button" class="btn btn-large btn-secondary"
+                                        onclick="window.open('https://www.amazon.ca/hz/wishlist/ls/3TN63GE5KZSLI')"
+                                        title="Amazon Wish List">
+                                    <i class="fab fa-amazon fa-2x"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
     </header>
 
     <!-- About -->
-    <section id="about" class="about bg-light">
+    <section class="py-5">
         <div class="container">
             <div class="row">
                 <div class="col text-center">
                     <h3>Highly organized and talented professional with more than 20 years of Information Technology and
                         Telecom experience.</h3>
-                    <hr class="small">
+                    <hr class="small mx-auto">
                     <p class="lead">Offering technical expertise in the areas of data centres, IPv4 and IPv6 data
                         networks, telecommunications and VoIP, storage, databases, application development, desktop and
                         server hardware/software support.</p>

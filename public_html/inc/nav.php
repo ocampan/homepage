@@ -2,12 +2,12 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
     <div class="container">
         <a class="navbar-brand text-center" href="/">Maxwell Power</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-nav-dropdown"
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav-dropdown"
                 aria-controls="navbar-nav-dropdown" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbar-nav-dropdown">
-            <ul class="navbar-nav ml-auto">
+            <ul class="navbar-nav ms-auto">
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
                 </li>
@@ -36,12 +36,12 @@
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                       data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-tools" aria-hidden="true"></i> Tools
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <a class="dropdown-item" href="/tools/inverse.php"><i class="fas fa-calculator"></i> Inverse
-                            Calc</a>
+                            Rate</a>
                         <a class="dropdown-item" href="/tools/boc.php"><i class="fas fa-money-bill-wave"></i> BOC
                             Rate</a>
                         <a class="dropdown-item" href="//subnet.mtp.xyz" rel="noopener" target="_blank" data-instant><i

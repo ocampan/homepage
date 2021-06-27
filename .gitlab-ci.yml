@@ -74,6 +74,7 @@ BUILD:Container:
       --push \
       .
   dependencies: [ ]
+  retry: 2
 
 DEPLOY:Staging:
   image: alpine:latest

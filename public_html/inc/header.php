@@ -53,21 +53,17 @@ if (!isset($pageDescription)) {
               onload="this.onload=null;this.rel='stylesheet'">
         <link rel="preload" href="../css/default.css" as="style"
               onload="this.onload=null;this.rel='stylesheet'">
-        <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link rel="preload" href="../css/cover.css" as="style"
-              onload="this.onload=null;this.rel=\'stylesheet\'">' : null; ?>
         <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap" as="style"
               onload="this.onload=null;this.rel='stylesheet'">
         <noscript>
             <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
             <link rel="stylesheet" href="../css/default.css">
-            <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link rel="stylesheet" href="../css/cover.css">' : null; ?>
             <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap"
                   rel="stylesheet">
         </noscript>
     <?php } else { ?>
         <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
         <link rel="stylesheet" href="../css/default.css">
-        <?= ($_SERVER['PHP_SELF'] === '/index.php') ? '<link rel="stylesheet" href="../css/cover.css">' : null; ?>
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap"
               rel="stylesheet">
     <?php } ?>
@@ -122,7 +118,6 @@ if (!isset($pageDescription)) {
                 "sameAs": [
                     "https://www.facebook.com/maxtpower",
                     "https://www.linkedin.com/in/maxwellpower",
-                    "https://www.gab.com/maxp",
                     "https://github.com/maxwellpower",
                     "https://www.pinterest.com/maxtpower",
                     "https://www.instagram.com/maxwelltpower",
