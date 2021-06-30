@@ -81,43 +81,64 @@ if (isset($_GET['do'])) {
         </div>
         <hr>
         <div class="row">
-            <div class="col-8 mx-auto contact text-center">
+            <div class="col-7 mx-auto contact text-center alert alert-secondary">
                 <form id="contact_form" name="message" id="recaptcha-form" action="/contact?do" method="POST">
-                    <div class="form-group">
-                        <label for="name">Your Name:</label>
-                        <input type="text"
-                               class="form-control" name="name" id="name" placeholder="Name">
+                    <div class="row mb-2">
+                        <div class="col-3">
+                            <label class="col-form-label" for="name">Your Name</label>
+                        </div>
+                        <div class="col">
+                            <input type="text"
+                                   class="form-control" name="name" id="name" placeholder="Name">
+                        </div>
                     </div>
-                    <div class="form-group company">
-                        <label for="company">Company:</label>
-                        <input type="text" class="form-control" name="company" id="company" placeholder="company">
+                    <div class="row company">
+                        <div class="col-3">
+                            <label class="col-form-label" for="company">Company</label>
+                        </div>
+                        <div class="col">
+                            <input type="text" class="form-control" name="company" id="company" placeholder="company">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email Address:</label>
-                        <input type="email" class="form-control" name="email" id="email" placeholder="Email" required>
+                    <div class="row mb-2">
+                        <div class="col-3">
+                            <label class="col-form-label" for="email">Email Address</label>
+                        </div>
+                        <div class="col">
+                            <input type="email" class="form-control" name="email" id="email" placeholder="Email"
+                                   required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="subject">Subject:</label>
-                        <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject"
-                               required>
+                    <div class="row mb-2">
+                        <div class="col-3">
+                            <label class="col-form-label" for="subject">Subject</label>
+                        </div>
+                        <div class="col">
+                            <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject"
+                                   required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="message">Message:</label>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="col-form-label" for="message">Message</label>
+                        </div>
+                        <div class="col">
                         <textarea rows="10" cols="100" class="form-control" name="message" id="message"
                                   placeholder="Message"
                                   required></textarea>
+                        </div>
                     </div>
                     <?php
                     if (file_exists('config/recaptcha.php')) {
                         ?>
-                        <button type="submit" class="margin-top-05 btn btn-outline-success g-recaptcha"
+                        <button type="submit" class="mt-3 btn btn-outline-success g-recaptcha"
                                 data-sitekey="6LcHoWgUAAAAAI0sgzkIZDKgNKdR5i_cTBUXaL6V" data-callback="onSubmit"><i
                                     class="fas fa-paper-plane"></i> Send Message
                         </button>
                         <?php
                     } else {
                         ?>
-                        <button type="submit" class="margin-top-05 btn btn-outline-success"><i
+                        <button type="submit" class="mt-3 btn btn-outline-success"><i
                                     class="fas fa-paper-plane"></i> Send Message
                         </button>
                         <?php

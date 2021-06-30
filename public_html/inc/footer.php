@@ -1,7 +1,7 @@
 <!-- Footer -->
 
-<footer class="container-fluid margin-top-05 bg-secondary">
-    <div id="footer_nav_links" class="row">
+<footer class="container-fluid bg-secondary">
+    <div class="row" id="footer_nav_links" >
         <div class="col-auto mx-auto">
             <div class="btn-group flex-wrap" role="group" aria-label="Footer Links">
                 <button class="btn btn-large btn-secondary"
@@ -36,8 +36,8 @@
         </div>
     </div>
 
-    <div id="footer_profile_links" class="row">
-        <div class="col-auto mx-auto margin-top-10">
+    <div class="row" id="footer_profile_links">
+        <div class="col-auto mx-auto">
             <div class="btn-group flex-wrap" role="group" aria-label="Footer Profile Links">
                 <button class="btn btn-secondary"
                         onclick="window.open('https://www.facebook.com/maxtpower')"
@@ -99,7 +99,7 @@
     </div>
 
     <div class="row">
-        <div class="col-auto mx-auto margin-top-10 text-light">
+        <div class="col-auto mx-auto text-light">
             <p>Copyright &copy; <?= date("Y"); ?> Maxwell T. Power</p>
         </div>
     </div>
