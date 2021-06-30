@@ -40,9 +40,9 @@
                         <i class="fas fa-tools" aria-hidden="true"></i> Tools
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <a class="dropdown-item" href="/tools/inverse.php"><i class="fas fa-calculator"></i> Inverse
+                        <a class="dropdown-item" href="/tools/inverse"><i class="fas fa-calculator"></i> Inverse
                             Rate</a>
-                        <a class="dropdown-item" href="/tools/boc.php"><i class="fas fa-money-bill-wave"></i> BOC
+                        <a class="dropdown-item" href="/tools/boc"><i class="fas fa-money-bill-wave"></i> BOC
                             Rate</a>
                         <a class="dropdown-item" href="//subnet.mtp.xyz" rel="noopener" target="_blank" data-instant><i
                                     class="fas fa-network-wired"></i>
