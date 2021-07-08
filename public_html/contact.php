@@ -82,7 +82,7 @@ if (isset($_GET['do'])) {
         <hr>
         <div class="row">
             <div class="col-7 mx-auto contact text-center alert alert-secondary">
-                <form id="contact_form" name="message" id="recaptcha-form" action="/contact?do" method="POST">
+                <form name="message" id="recaptcha-form" action="/contact?do" method="POST">
                     <div class="row mb-2">
                         <div class="col-3">
                             <label class="col-form-label" for="name">Your Name</label>
@@ -97,7 +97,7 @@ if (isset($_GET['do'])) {
                             <label class="col-form-label" for="company">Company</label>
                         </div>
                         <div class="col">
-                            <input type="text" class="form-control" name="company" id="company" placeholder="company">
+                            <input type="text" class="form-control" name="company" id="company" placeholder="Company">
                         </div>
                     </div>
                     <div class="row mb-2">
@@ -130,9 +130,12 @@ if (isset($_GET['do'])) {
                     </div>
                     <?php
                     if (file_exists('config/recaptcha.php')) {
+                        define('recaptcha', true);
+                        include('config/recaptcha.php');
+                        /** @var string $captchaSiteKey */
                         ?>
                         <button type="submit" class="mt-3 btn btn-outline-success g-recaptcha"
-                                data-sitekey="6LcHoWgUAAAAAI0sgzkIZDKgNKdR5i_cTBUXaL6V" data-callback="onSubmit"><i
+                                data-sitekey="<?= $captchaSiteKey; ?>" data-callback="onSubmit"><i
                                     class="fas fa-paper-plane"></i> Send Message
                         </button>
                         <?php
