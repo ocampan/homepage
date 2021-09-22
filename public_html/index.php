@@ -16,12 +16,11 @@ include 'inc/nav.php';
                             <h2 class="display-3">Maxwell Power</h2>
                             <h3 class="display-5">Full Stack Developer/Telecom Engineer/Champion of Customer Success</h3>
                             <h4 class="display-6"><a
-                                        href="https://about.gitlab.com/job-families/sales/technical-account-manager"
                                         rel="noopener"
                                         target="_blank">Technical Account Manager</a> @ <a
-                                        href="https://about.gitlab.com"
+                                        href="//trustarc.com"
                                         rel="noopener"
-                                        target="_blank">GitLab</a>
+                                        target="_blank">TrustArc</a>
                             </h4>
                         </div>
                     </div>
@@ -29,57 +28,57 @@ include 'inc/nav.php';
                         <div class="col">
                             <div class="btn-group flex-wrap" role="group" aria-label="Profile Links">
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.facebook.com/maxtpower')"
+                                        onclick="window.open('//www.facebook.com/maxtpower')"
                                         title="Facebook">
                                     <i class="fab fa-facebook fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.instagram.com/maxwelltpower')"
+                                        onclick="window.open('//www.instagram.com/maxwelltpower')"
                                         title="Instagram">
                                     <i class="fab fa-instagram fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.twitter.com/maxtpower')"
+                                        onclick="window.open('//www.twitter.com/maxtpower')"
                                         title="Twitter">
                                     <i class="fab fa-twitter fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.pinterest.com/maxtpower')"
+                                        onclick="window.open('//www.pinterest.com/maxtpower')"
                                         title="Pinterest">
                                     <i class="fab fa-pinterest fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.linkedin.com/in/maxwellpower')"
+                                        onclick="window.open('//www.linkedin.com/in/maxwellpower')"
                                         title="Linkedin">
                                     <i class="fab fa-linkedin fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://github.com/maxwellpower')"
+                                        onclick="window.open('//github.com/maxwellpower')"
                                         title="GitHub">
                                     <i class="fab fa-github fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://gitlab.com/mpower')"
+                                        onclick="window.open('//gitlab.com/mpower')"
                                         title="GitLab">
                                     <i class="fab fa-gitlab fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://wa.me/17204621214')"
+                                        onclick="window.open('//wa.me/17204621214')"
                                         title="Whatsapp">
                                     <i class="fab fa-whatsapp fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://t.me/maxwelltpower')"
+                                        onclick="window.open('//t.me/maxwelltpower')"
                                         title="Telegram">
                                     <i class="fab fa-telegram fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://keybase.io/maxpower')"
+                                        onclick="window.open('//keybase.io/maxpower')"
                                         title="Keybase">
                                     <i class="fab fa-keybase fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.dropbox.com/request/cuDlgUFhGEVj0l73YJ6U')"
+                                        onclick="window.open('//www.dropbox.com/request/cuDlgUFhGEVj0l73YJ6U')"
                                         title="Dropbox Upload">
                                     <i class="fab fa-dropbox fa-3x"></i>
                                 </button>
@@ -90,32 +89,32 @@ include 'inc/nav.php';
                         <div class="col">
                             <div class="btn-group flex-wrap" role="group" aria-label="Payment Links">
                                 <button type="button" class="btn btn-lg btn-secondary"
-                                        onclick="window.open('https://www.buymeacoffee.com/maxp')"
+                                        onclick="window.open('//www.buymeacoffee.com/maxp')"
                                         title="Buy Me a Coffee">
                                     <i class="fas fa-coffee"></i>
                                 </button>
                                 <button type="button" class="btn btn-lg btn-secondary"
-                                        onclick="window.open('https://www.patreon.com/maxtpower')"
+                                        onclick="window.open('//www.patreon.com/maxtpower')"
                                         title="Patreon">
                                     <i class="fab fa-patreon"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.paypal.me/maxtpower')"
+                                        onclick="window.open('//www.paypal.me/maxtpower')"
                                         title="PayPal">
                                     <i class="fab fa-cc-paypal fa-2x"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.venmo.com/maxtpower')"
+                                        onclick="window.open('//www.venmo.com/maxtpower')"
                                         title="Venmo">
                                     <i class="fas fa-money-bill fa-2x"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.blockchain.com/btc/address/13SPrxkZEuCs9kUhUq7KNKQGJ5Jdxf7n2S')"
+                                        onclick="window.open('//www.blockchain.com/btc/address/13SPrxkZEuCs9kUhUq7KNKQGJ5Jdxf7n2S')"
                                         title="Bitcoin">
                                     <i class="fab fa-bitcoin fa-2x"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
-                                        onclick="window.open('https://www.amazon.ca/hz/wishlist/ls/3TN63GE5KZSLI')"
+                                        onclick="window.open('//www.amazon.ca/hz/wishlist/ls/3TN63GE5KZSLI')"
                                         title="Amazon Wish List">
                                     <i class="fab fa-amazon fa-2x"></i>
                                 </button>
