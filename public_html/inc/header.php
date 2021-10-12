@@ -15,6 +15,14 @@ if (!isset($pageDescription)) {
 <!DOCTYPE html>
 <html lang="en-ca">
 <head>
+    <script>
+        var _mtm = window._mtm = window._mtm || [];
+        _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+        var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+        g.async = true;
+        g.src = 'https://analytics.maxpower.co/js/container_A3h3PAXA.js';
+        s.parentNode.insertBefore(g, s);
+    </script>
     <title><?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power'; ?></title>
 
     <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
@@ -41,11 +49,6 @@ if (!isset($pageDescription)) {
           content="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? $pageTitle : $pageTitle . ' • Maxwell Power - Full Stack Developer'; ?>">
     <meta name="twitter:image" content="https://www.maxtpower.com/img/share.jpg">
 
-    <?php if ($_SERVER['PHP_SELF'] === '/index.php') { ?>
-        <!-- Pintrest -->
-        <meta name="p:domain_verify" content="a617f40221c9488a19cc85fbaf8676b9"/>
-    <?php } ?>
-
     <!-- CSS -->
     <?php
     if (isset($_SERVER['HTTP_USER_AGENT']) && stripos($_SERVER['HTTP_USER_AGENT'], "chrome") > 0) { ?>
@@ -53,7 +56,9 @@ if (!isset($pageDescription)) {
               onload="this.onload=null;this.rel='stylesheet'">
         <link rel="preload" href="../css/default.css" as="style"
               onload="this.onload=null;this.rel='stylesheet'">
-        <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap" as="style"
+        <link rel="preload"
+              href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPatua+One%7CPermanent+Marker%7CModak%7CJosefin+Sans:700%7CPoppins&display=swap"
+              as="style"
               onload="this.onload=null;this.rel='stylesheet'">
         <noscript>
             <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
@@ -84,7 +89,6 @@ if (!isset($pageDescription)) {
                 "description": "<?= "$pageDescription $pageDescriptionAppend"; ?>",
                 "url": "https://www.maxtpower.com"
             }
-
         </script>
         <script type="application/ld+json">
             {
@@ -149,12 +153,12 @@ if (!isset($pageDescription)) {
                 "worksFor": [
                     {
                         "@type": "Organization",
-                        "name": "GitLab",
-                        "url": "https://about.gitlab.com",
+                        "name": "TrustArc",
+                        "url": "https://www.trustarc.com",
                         "sameAs": [
-                            "https://twitter.com/gitlab",
-                            "https://www.facebook.com/gitlab",
-                            "https://www.linkedin.com/company/gitlab-com"
+                            "https://twitter.com/trustarc",
+                            "https://www.facebook.com/trustarc",
+                            "https://www.linkedin.com/company/trustarc"
                         ]
                     }
                 ],

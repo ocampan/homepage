@@ -14,7 +14,7 @@ body {
 }
 
 .cover h1, .cover h2 {
-    font-family: 'Permanent Marker', cursive;
+    font-family: 'Permanent Marker', sans-serif;
     text-shadow: 0 0 4px grey;
 }
 
@@ -27,7 +27,7 @@ body {
 }
 
 .cover h3, .cover h4 {
-    font-family: 'Patua One', cursive;
+    font-family: 'Patua One', sans-serif;
 }
 
 .cover h3 {
