@@ -43,6 +43,11 @@ include 'inc/nav.php';
                                     <i class="fab fa-twitter fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
+                                        onclick="window.open('//www.tiktok.com/@maxtpower')"
+                                        title="Twitter">
+                                    <i class="fab fa-tiktok fa-3x"></i>
+                                </button>
+                                <button class="btn btn-large btn-secondary"
                                         onclick="window.open('//www.pinterest.com/maxtpower')"
                                         title="Pinterest">
                                     <i class="fab fa-pinterest fa-3x"></i>
