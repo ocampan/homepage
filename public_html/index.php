@@ -14,7 +14,8 @@ include 'inc/nav.php';
                         <div class="col">
                             <h1 class="display-1">I am:</h1>
                             <h2 class="display-3">Maxwell Power</h2>
-                            <h3 class="display-5">Full Stack Developer/Telecom Engineer/Champion of Customer Success</h3>
+                            <h3 class="display-5">Full Stack Developer/Telecom Engineer/Champion of Customer
+                                Success</h3>
                             <h4 class="display-6"><a
                                         rel="noopener"
                                         target="_blank">Technical Account Manager</a> @ <a
@@ -135,17 +136,19 @@ include 'inc/nav.php';
         <div class="container">
             <div class="row">
                 <div class="col text-center">
-                    <h3>Highly organized and talented professional with more than 20 years of Information Technology and
-                        Telecom experience.</h3>
+                    <h3>Highly organized and talented professional with more than ten years experience working remotely
+                        and more than twenty-five years of Information Technology, Software Development, DevSecOps,
+                        Management, and Telecommunications experience. </h3>
                     <hr class="small mx-auto">
-                    <p class="lead">Offering technical expertise in the areas of data centres, IPv4 and IPv6 data
-                        networks, telecommunications and VoIP, storage, databases, application development, desktop and
-                        server hardware/software support.</p>
-                    <p>Additional areas of expertise include delivering internal and external
-                        technology projects, developing budgets and proposals, forecasting and planning, and disaster
-                        recovery. Results-driven leader with superior motivational skills and the ability to work and
-                        manage collaboratively or independently. Proven ability to efficiently prioritize, consistently
-                        meet deadlines, and effectively evaluate problems and generate solutions.</p>
+                    <p class="lead">Offering technical expertise in Data Centres, IPv4 and IPv6 Data Networks,
+                        Telecom/VoIP, Storage, Databases, Application Development, Desktop and Server Hardware/Software
+                        Support.</p>
+                    <p>Additional areas of expertise include delivering internal and external technology projects,
+                        managing human and material resources, developing detailed budgets and proposals, forecasting,
+                        planning, and disaster recovery—a results-driven leader with superior motivational skills and
+                        the ability to work and manage collaboratively or independently both remote and onsite. Proven
+                        ability to efficiently prioritize, consistently meet deadlines, and effectively evaluate and
+                        generate solutions to complex internal and external challenges.</p>
                 </div>
             </div>
         </div>
