@@ -76,26 +76,6 @@ BUILD:Container:
   dependencies: [ ]
   retry: 2
 
-DEPLOY:Staging:
-  image: alpine:latest
-  stage: staging
-  environment:
-    name: staging
-    url: https://staging.maxtpower.com
-  before_script:
-    - apk add openssh-client
-    - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | ssh-add -
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    - ssh-keyscan "$SSH_SERVER" >> ~/.ssh/known_hosts
-    - chmod 644 ~/.ssh/known_hosts
-  script:
-    - ssh "$SSH_USERNAME_STAGING"@"$SSH_SERVER" "git fetch && git reset --hard origin/dev"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "dev"'
-  dependencies: [ ]
-
 DEPLOY:Production:
   image: alpine:latest
   stage: production
@@ -115,30 +95,6 @@ DEPLOY:Production:
   rules:
     - if: '$CI_COMMIT_BRANCH == "master"'
   dependencies: [ ]
-
-SITESPEED:Staging:
-  stage: control
-  image: docker:git
-  variables:
-    URL: https://staging.maxtpower.com
-  services:
-    - docker:stable-dind
-  script:
-    - mkdir gitlab-exporter
-    - wget -O ./gitlab-exporter/index.js https://gitlab.com/gitlab-org/gl-performance/raw/master/index.js
-    - mkdir sitespeed-results
-    - docker run --shm-size=1g --rm -v "$(pwd)":/sitespeed.io sitespeedio/sitespeed.io:latest --plugins.add ./gitlab-exporter --outputFolder sitespeed-results $URL
-    - mv sitespeed-results/data/performance.json performance.json
-  allow_failure: true
-  artifacts:
-    paths:
-      - sitespeed-results/
-    reports:
-      performance: performance.json
-    expire_in: 2 weeks
-  needs: [ "DEPLOY:Staging" ]
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "dev"'
 
 SITESPEED:Production:
   stage: control

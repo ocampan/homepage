@@ -49,11 +49,6 @@ include 'inc/nav.php';
                                     <i class="fab fa-tiktok fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('//www.pinterest.com/maxtpower')"
-                                        title="Pinterest">
-                                    <i class="fab fa-pinterest fa-3x"></i>
-                                </button>
-                                <button class="btn btn-large btn-secondary"
                                         onclick="window.open('//www.linkedin.com/in/maxwellpower')"
                                         title="Linkedin">
                                     <i class="fab fa-linkedin fa-3x"></i>
@@ -69,19 +64,9 @@ include 'inc/nav.php';
                                     <i class="fab fa-gitlab fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('//wa.me/17204621214')"
-                                        title="Whatsapp">
-                                    <i class="fab fa-whatsapp fa-3x"></i>
-                                </button>
-                                <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('//t.me/maxwelltpower')"
-                                        title="Telegram">
-                                    <i class="fab fa-telegram fa-3x"></i>
-                                </button>
-                                <button class="btn btn-large btn-secondary"
-                                        onclick="window.open('//keybase.io/maxpower')"
-                                        title="Keybase">
-                                    <i class="fab fa-keybase fa-3x"></i>
+                                        onclick="window.open('//calendly.com/maxpower/coffee')"
+                                        title="Calendar">
+                                    <i class="fa-solid fa-calendar fa-3x"></i>
                                 </button>
                                 <button class="btn btn-large btn-secondary"
                                         onclick="window.open('//www.dropbox.com/request/cuDlgUFhGEVj0l73YJ6U')"
@@ -112,6 +97,11 @@ include 'inc/nav.php';
                                 <button type="button" class="btn btn-large btn-secondary"
                                         onclick="window.open('//www.venmo.com/maxtpower')"
                                         title="Venmo">
+                                    <i class="fas fa-money-bill fa-2x"></i>
+                                </button>
+                                <button type="button" class="btn btn-large btn-secondary"
+                                        onclick="window.open('//cash.app/$M1XP3R')"
+                                        title="Cash App">
                                     <i class="fas fa-money-bill fa-2x"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
