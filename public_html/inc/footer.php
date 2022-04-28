@@ -6,31 +6,31 @@
             <div class="btn-group flex-wrap" role="group" aria-label="Footer Links">
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/'">
-                    <i class="fas fa-home" aria-hidden="true"></i> Home
+                    <i class="fa-solid fa-home" aria-hidden="true"></i> Home
                 </button>
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/blog'">
-                    <i class="fas fa-newspaper" aria-hidden="true"></i> Blog
+                    <i class="fa-solid fa-newspaper" aria-hidden="true"></i> Blog
                 </button>
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/portfolio'">
-                    <i class="fas fa-briefcase" aria-hidden="true"></i> Portfolio
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Portfolio
                 </button>
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/resume'">
-                    <i class="fas fa-file" aria-hidden="true"></i> Resume
+                    <i class="fa-solid fa-file" aria-hidden="true"></i> Resume
                 </button>
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='//www.ghwx.ca'">
-                    <i class="fas fa-sun" aria-hidden="true"></i> Weather
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i> Weather
                 </button>
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/tree'">
-                    <i class="fas fa-tree" aria-hidden="true"></i> Tree
+                    <i class="fa-solid fa-tree" aria-hidden="true"></i> Tree
                 </button>
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/contact'">
-                    <i class="fas fa-envelope" aria-hidden="true"></i> Contact
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact
                 </button>
             </div>
         </div>

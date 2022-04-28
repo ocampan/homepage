@@ -136,13 +136,13 @@ if (isset($_GET['do'])) {
                         ?>
                         <button type="submit" class="mt-3 btn btn-outline-success g-recaptcha"
                                 data-sitekey="<?= $captchaSiteKey; ?>" data-callback="onSubmit"><i
-                                    class="fas fa-paper-plane"></i> Send Message
+                                    class="fa-solid fa-paper-plane"></i> Send Message
                         </button>
                         <?php
                     } else {
                         ?>
                         <button type="submit" class="mt-3 btn btn-outline-success"><i
-                                    class="fas fa-paper-plane"></i> Send Message
+                                    class="fa-solid fa-paper-plane"></i> Send Message
                         </button>
                         <?php
                     }

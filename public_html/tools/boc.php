@@ -5,7 +5,7 @@ include '../inc/loader.php';
 include '../inc/header.php';
 include '../inc/nav.php';
 ?>
-    <section id="calc" class="container page-start">
+    <section id="boc_rate" class="container page-start">
         <div class="row">
             <div class="col text-center">
                 <h1 class="page-header">BOC USD/CAD Exchange Rate</h1>

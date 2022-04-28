@@ -82,7 +82,7 @@ include 'inc/nav.php';
                                 <button type="button" class="btn btn-lg btn-secondary"
                                         onclick="window.open('//www.buymeacoffee.com/maxp')"
                                         title="Buy Me a Coffee">
-                                    <i class="fas fa-coffee"></i>
+                                    <i class="fa-solid fa-coffee"></i>
                                 </button>
                                 <button type="button" class="btn btn-lg btn-secondary"
                                         onclick="window.open('//www.patreon.com/maxtpower')"
@@ -97,12 +97,12 @@ include 'inc/nav.php';
                                 <button type="button" class="btn btn-large btn-secondary"
                                         onclick="window.open('//www.venmo.com/maxtpower')"
                                         title="Venmo">
-                                    <i class="fas fa-money-bill fa-2x"></i>
+                                    <i class="fa-solid fa-money-bill fa-2x"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
                                         onclick="window.open('//cash.app/$M1XP3R')"
                                         title="Cash App">
-                                    <i class="fas fa-money-bill fa-2x"></i>
+                                    <i class="fa-solid fa-money-bill fa-2x"></i>
                                 </button>
                                 <button type="button" class="btn btn-large btn-secondary"
                                         onclick="window.open('//www.blockchain.com/btc/address/13SPrxkZEuCs9kUhUq7KNKQGJ5Jdxf7n2S')"
