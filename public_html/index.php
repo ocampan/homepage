@@ -16,13 +16,6 @@ include 'inc/nav.php';
                             <h2 class="display-3">Maxwell Power</h2>
                             <h3 class="display-5">Full Stack Developer/Telecom Engineer/Champion of Customer
                                 Success</h3>
-                            <h4 class="display-6"><a
-                                        rel="noopener"
-                                        target="_blank">Technical Account Manager</a> @ <a
-                                        href="//trustarc.com"
-                                        rel="noopener"
-                                        target="_blank">TrustArc</a>
-                            </h4>
                         </div>
                     </div>
                     <div id="profile_links" class="row">
