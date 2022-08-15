@@ -4,7 +4,7 @@ $pageDescription = 'Resume of';
 include 'inc/loader.php';
 include 'inc/header.php';
 include 'inc/nav.php';
-
+/*
 $jobDetails = [
     0 => ['company' => 'TrustArc', 'url' => '//trustarc.com', 'title' => 'Technical Account Manager', 'dates' => 'September 2021 - June 2022', 'description' => 'Responsible for the successful integration of TrustArc consent and privacy products. Supporting small to enterprise-level clients. Developing strong relationships with customers and leveraging relationships to achieve retention and overall revenue growth. Assisting clients with all aspects of product implementation, design, and ongoing support. Works with various internal teams and customer executives, legal, marketing, and technical teams to resolve customer challenges. Offering high-level product advice and guidance on global legal standards and best practices.'],
     1 => ['company' => 'GitLab', 'url' => '//about.gitlab.com', 'title' => 'Technical Account Manager', 'dates' => 'January 2019 – September 2021', 'description' => 'Working remotely and serving as a trusted advisor to GitLab customers, I offer guidance, planning and oversight during the technical deployment and implementation process. Filling a unique space in the overall service lifecycle and customer journey and actively binding together sales, solution architects, customer stakeholders, product management, implementation engineers and support. Started on an unmanaged team of 2 and assisted with hiring and growing the team to over 11 including a new team manager. Oversight of an account portfolio in excess of $4M and more than 40 US West Coast accounts. Providing high-level and detailed demos and guidance to new and existing customers. Responsible for customer product adoption strategy and growth through detailed organizational DevSecOps transformations. Working with customer executives and various stakeholders to showcase overall product value. Acting as the liaison and single point of contact between the customer and company in all account management aspects. Facilitating and triaging customer bug, feature, and support requests.'],
@@ -149,4 +149,5 @@ $educationDetails = [
         </section>
     </section>
 <?php
+*/
 include 'inc/footer.php';

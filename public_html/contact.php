@@ -92,7 +92,7 @@ if (isset($_GET['do'])) {
                                    class="form-control" name="name" id="name" placeholder="Name">
                         </div>
                     </div>
-                    <div class="row company">
+                    <div class="row mb-2 company">
                         <div class="col-3">
                             <label class="col-form-label" for="company">Company</label>
                         </div>

@@ -21,10 +21,13 @@
                     <a class="nav-link" href="/portfolio"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
                         Portfolio</a>
                 </li>
+                <?php /*
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/resume.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/resume"><i class="fa-solid fa-file" aria-hidden="true"></i>
                         Resume</a>
+
                 </li>
+                */ ?>
                 <li class="nav-item">
                     <a class="nav-link" href="//www.ghwx.ca" target="_blank" rel="noopener" data-instant><i
                                 class="fa-solid fa-sun" aria-hidden="true"></i> Weather</a>
