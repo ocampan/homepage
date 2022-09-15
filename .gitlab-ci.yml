@@ -8,7 +8,7 @@ stages:
   - control
 
 LINT:php8.0:
-  image: php:8.0-rc-cli
+  image: php:8.1-cli
   stage: lint
   script:
     - find . -name \*.php -exec php -l "{}" \;
@@ -81,7 +81,7 @@ DEPLOY:Production:
   stage: production
   environment:
     name: production
-    url: https://www.maxtpower.com
+    url: https://www.ocampan.com
   before_script:
     - apk add openssh-client
     - eval $(ssh-agent -s)
@@ -100,7 +100,7 @@ SITESPEED:Production:
   stage: control
   image: docker:git
   variables:
-    URL: https://www.maxtpower.com
+    URL: https://www.ocampan.com
   services:
     - docker:stable-dind
   script:

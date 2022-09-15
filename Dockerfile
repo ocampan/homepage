@@ -1,3 +1,3 @@
 FROM maxtpower/php
-LABEL maintainer="max@maxtpower.com"
+LABEL maintainer="admin@ocampan.com"
 COPY public_html/ /var/www/html/

@@ -7,15 +7,15 @@ body {
 .cover {
     height: 100vh;
     min-height: 500px;
-    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, .3), rgba(255, 255, 255, .4), rgba(255, 255, 255, .4), rgba(255, 255, 255, .3), rgba(255, 255, 255, 0.1)), url(/img/cover.jpg) no-repeat center center scroll;
+    background: linear-gradient(rgba(0, 0, 0, 0.1),rgba(0, 0, 0, 0.5)), url(/img/cover.jpg) no-repeat center center scroll;
     background-size: cover;
     background-position: center;
-    /*background-repeat: no-repeat;*/
 }
 
 .cover h1, .cover h2 {
-    font-family: 'Permanent Marker', sans-serif;
+    font-family: 'Poppins', sans-serif;
     text-shadow: 0 0 4px grey;
+    font-weight: bolder;
 }
 
 .cover h1 {
@@ -106,38 +106,14 @@ hr.small {
 
 .navbar-brand {
     font-size: 2rem;
-    font-family: 'Modak', sans-serif;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: bold;
 }
 
 .nav-link {
     font-family: 'Josefin Sans', sans-serif;
     font-weight: 700;
     font-size: 1.11rem;
-}
-
-/* Resume */
-#resume a {
-    color: black;
-}
-
-#resume h2 {
-    text-decoration: underline;
-    padding-bottom: 5px;
-}
-
-#resume .resumeItem h3 {
-    padding-bottom: 5px;
-}
-
-#resume .date {
-    font-size: 100%;
-    font-weight: bold;
-}
-
-#resume .topBorder {
-    border-top: 5px groove;
-    margin-top: 10px;
-    padding-top: 15px;
 }
 
 #contact_form .company {

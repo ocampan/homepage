@@ -1,4 +1,4 @@
 <?php
-session_name("sessionID");
+session_name("session");
 session_start();
 ob_start();

@@ -1,7 +1,8 @@
 <!-- Nav -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgb(58,62,70);">
     <div class="container">
-        <a class="navbar-brand text-center" href="/">Maxwell Power</a>
+        <a class="navbar-brand text-center" href="/"><img height="55px" src="../img/diamond.jpg"><img height="55px"
+                                                                                                      src="../img/logo.jpg"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav-dropdown"
                 aria-controls="navbar-nav-dropdown" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -11,31 +12,13 @@
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/"><i class="fa-solid fa-home" aria-hidden="true"></i> Home</a>
                 </li>
-                <?php if ($_SERVER['PHP_SELF'] === '/blog/index.php') { ?>
-                    <li class="<?= /*($_SERVER['PHP_SELF'] === '/blog/index.php') ? 'nav-item active' : 'nav-item';*/
-                    'nav-item active' ?>">
-                        <a class="nav-link" href="/blog"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Blog</a>
-                    </li>
-                <?php } ?>
+                <li class="<?= ($_SERVER['PHP_SELF'] === '/news/index.php') ? 'nav-item active' : 'nav-item'; ?>">
+                    <a class="nav-link" href="/news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+                        News</a>
+                </li>
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/portfolio.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/portfolio"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
                         Portfolio</a>
-                </li>
-                <?php /*
-                <li class="<?= ($_SERVER['PHP_SELF'] === '/resume.php') ? 'nav-item active' : 'nav-item'; ?>">
-                    <a class="nav-link" href="/resume"><i class="fa-solid fa-file" aria-hidden="true"></i>
-                        Resume</a>
-
-                </li>
-                */ ?>
-                <li class="nav-item">
-                    <a class="nav-link" href="//www.ghwx.ca" target="_blank" rel="noopener" data-instant><i
-                                class="fa-solid fa-sun" aria-hidden="true"></i> Weather</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/tree" target="_blank" data-instant><i class="fa-solid fa-tree"
-                                                                                     aria-hidden="true"></i>
-                        Tree</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
@@ -47,10 +30,6 @@
                             Rate</a>
                         <a class="dropdown-item" href="/tools/boc"><i class="fa-solid fa-money-bill-wave"></i> BOC
                             Rate</a>
-                        <a class="dropdown-item" href="/tools/words"><i class="fa-solid fa-file-lines"></i> Words</a>
-                        <a class="dropdown-item" href="//subnet.mtp.xyz" rel="noopener" target="_blank" data-instant><i
-                                    class="fa-solid fa-network-wired"></i>
-                            Subnet Cheat Sheet</a>
                     </div>
                 </li>
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/contact.php') ? 'nav-item active' : 'nav-item'; ?>"><a

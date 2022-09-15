@@ -1,5 +1,5 @@
 <?php
-$pageTitle = 'Contact Me';
+$pageTitle = 'Contact Ocampan Holdings';
 $pageDescription = 'Contact';
 include 'inc/loader.php';
 
@@ -47,11 +47,11 @@ if (isset($_GET['do'])) {
         $message = '<p><strong>You have received a new message from:</strong> <a href="mailto:' . $email . '?subject=' . $post_subject . '">' . $name . ' &lt;' . $email . '&gt;</a></p><p>' . $message . '</p>';
 
         // Mail it
-        $to = 'max@maxtpower.com';
+        $to = 'admin@ocampan.com';
         $headers = 'MIME-Version: 1.0' . PHP_EOL;
         $headers .= 'Content-type: text/html; charset=iso-8859-1' . PHP_EOL;
         $headers .= 'From: ' . $name . ' <' . $email . '>' . PHP_EOL;
-        $headers .= 'X-Mailer: maxtpower.com' . PHP_EOL;
+        $headers .= 'X-Mailer: ocampan.com' . PHP_EOL;
         $headers .= 'Reply-to: ' . $name . ' <' . $email . '>' . PHP_EOL;
 
         $messageHeader = "<html><head><title>$subject</title></head><body>";
@@ -76,7 +76,7 @@ if (isset($_GET['do'])) {
     <section class="container page-start">
         <div class="row">
             <div class="col">
-                <h1 class="page-header text-center">Contact Maxwell Power</h1>
+                <h1 class="page-header text-center">Contact Ocampan Holdings</h1>
             </div>
         </div>
         <hr>
