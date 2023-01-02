@@ -12,6 +12,7 @@
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/index.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/"><i class="fa-solid fa-home" aria-hidden="true"></i> Home</a>
                 </li>
+                <!--
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/news/index.php') ? 'nav-item active' : 'nav-item'; ?>">
                     <a class="nav-link" href="/news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>
                         News</a>
@@ -20,6 +21,7 @@
                     <a class="nav-link" href="/portfolio"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
                         Portfolio</a>
                 </li>
+                -->
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -30,6 +32,7 @@
                             Rate</a>
                         <a class="dropdown-item" href="/tools/boc"><i class="fa-solid fa-money-bill-wave"></i> BOC
                             Rate</a>
+                        <a class="dropdown-item" href="/tools/blackjack"><i class="fa-solid fa-calculator"></i> BJ Calc</a>
                     </div>
                 </li>
                 <li class="<?= ($_SERVER['PHP_SELF'] === '/contact.php') ? 'nav-item active' : 'nav-item'; ?>"><a

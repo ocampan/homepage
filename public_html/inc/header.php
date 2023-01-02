@@ -66,13 +66,13 @@ if (!isset($pageDescription)) {
         <noscript>
             <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
             <link rel="stylesheet" href="../css/default.css">
-            <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CJosefin+Sans:700%7CPoppins&display=swap"
+            <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CLato:wght@400;700%7CPoppins&display=swap"
                   rel="stylesheet">
         </noscript>
     <?php } else { ?>
         <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
         <link rel="stylesheet" href="../css/default.css">
-        <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CJosefin+Sans:700%7CPoppins&display=swap"
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CLato:wght@400;700%7CPoppins&display=swap"
               rel="stylesheet">
     <?php }
     if ($_SERVER['PHP_SELF'] === '/index.php') { ?>
@@ -87,5 +87,9 @@ if (!isset($pageDescription)) {
             }
         </script>
     <?php } ?>
+
+    <!-- JS -->
+    <script src="../js/jquery/jquery.min.js"></script>
+    <script defer src="../js/bootstrap/bootstrap.bundle.min.js"></script>
 </head>
 <body>

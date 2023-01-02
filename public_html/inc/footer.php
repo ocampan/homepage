@@ -8,6 +8,7 @@
                         onclick="location.href='/'">
                     <i class="fa-solid fa-home" aria-hidden="true"></i> Home
                 </button>
+                <!--
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/news'">
                     <i class="fa-solid fa-newspaper" aria-hidden="true"></i> News
@@ -16,6 +17,7 @@
                         onclick="location.href='/portfolio'">
                     <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Portfolio
                 </button>
+                -->
                 <button class="btn btn-large btn-secondary"
                         onclick="location.href='/contact'">
                     <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact
@@ -44,8 +46,6 @@
 </footer>
 
 <!-- JS -->
-<script src="../js/jquery/jquery.min.js"></script>
-<script defer src="../js/bootstrap/bootstrap.bundle.min.js"></script>
 <script async src="../js/fontawesome/all.min.js"></script>
 <script defer src="../js/instantpage/instantpage.js"></script>
 
