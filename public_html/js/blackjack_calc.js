@@ -11,6 +11,54 @@ let nines_remaining = 0;
 let tens_remaining = 0;
 let aces_remaining = 0;
 
+// --- Live-play config & helpers ---
+const IBJ_CONFIG = {
+    decks: 8,
+    bankroll: 1000,     // edit in UI later if desired
+    unit: 10,           // table unit for rounding suggested bet
+    edgeSlopePerTC: 0.005 // ~0.5% player edge per +1 TC (conservative)
+};
+
+function decksRemaining() {
+    return cards_remaining / 52;
+}
+
+// Insurance EV assuming dealer shows Ace (call this info-only; only matters when Ace upcard is visible)
+function insuranceEV() {
+    if (cards_remaining <= 0) return 0; // undefined when shoe empty
+    const T = tens_remaining;
+    const N = cards_remaining;
+    const p = T / N; // probability hole card is a ten-value after Ace is shown
+    // EV per 1 unit of insurance: pays 2:1 on blackjack, otherwise -1
+    return (2 * p - (1 - p)) * 100; // percentage
+}
+
+// Half-Kelly bet suggestion using approximate edge = slope * TC
+function betSuggestion(true_count) {
+    const edge = IBJ_CONFIG.edgeSlopePerTC * true_count; // may be negative
+    const variance = 1.3; // rough hand variance in units^2
+    const kellyFrac = Math.max(0, edge / variance);
+    const stakeFrac = 0.5 * kellyFrac;
+    const raw = IBJ_CONFIG.bankroll * stakeFrac;
+    const rounded = Math.max(IBJ_CONFIG.unit, Math.floor(raw / IBJ_CONFIG.unit) * IBJ_CONFIG.unit);
+    return { edgePct: edge * 100, suggested: rounded };
+}
+
+// Perfect Pairs (any pair) probability for your first two cards from current composition (no suits)
+function anyPairProbNextTwo() {
+    const N = cards_remaining;
+    if (N < 2) return 0;
+    const ranks = [twos_remaining, threes_remaining, fours_remaining, fives_remaining, sixes_remaining, sevens_remaining, eights_remaining, nines_remaining, tens_remaining, aces_remaining];
+    let sum = 0;
+    for (let i = 0; i < ranks.length; i++) {
+        const c = ranks[i];
+        if (c >= 2) {
+            sum += (c / N) * ((c - 1) / (N - 1));
+        }
+    }
+    return sum * 100; // percentage
+}
+
 function resetShoe() {
     // Confirm that the user wants to reset the shoe
     if (window.confirm("Really reset the shoe?")) {
@@ -36,8 +84,9 @@ function count(card) {
     }
 
     _clearButtons();
-
-    cards_remaining = cards_remaining - 1;
+    if (card !== 'reset') {
+        cards_remaining = cards_remaining - 1;
+    }
 
     if (card === 2) {
         card_count = card_count + 2;
@@ -79,7 +128,7 @@ function count(card) {
         aces_remaining = aces_remaining - 1;
         document.getElementById('button_A').classList.add('btn-success');
     } else if (card === 'reset') {
-        card_count = -16;
+        card_count = 0;
         cards_remaining = 52 * 8;
         twos_remaining = 4 * 8;
         threes_remaining = 4 * 8;
@@ -95,21 +144,26 @@ function count(card) {
     }
 
     // Update the card count and statistics
-    action = (card_count / (cards_remaining / 52) > 1 ? 'Bet' : 'Hold');
+    const decks_remaining = (cards_remaining / 52);
+    true_count = (decks_remaining > 0 ? (card_count / decks_remaining) : 0);
+    action = (true_count > 1 ? 'Bet' : 'Hold');
     if (action === 'Bet') {
         action_icon = 'sack-dollar';
     } else {
         action_icon = 'triangle-exclamation';
     }
-    true_count = card_count / (cards_remaining / 52);
-    blackjack_odds = ((aces_remaining / cards_remaining) * (tens_remaining / (cards_remaining - 2)) + (tens_remaining / cards_remaining) * (aces_remaining / (cards_remaining - 2))) * 100;
-    penetration = (((cards_remaining / ((52 * 8)) * 100 - 100) * -1) / 100) * 100
+    blackjack_odds = ((aces_remaining / cards_remaining) * (tens_remaining / (cards_remaining - 1)) + (tens_remaining / cards_remaining) * (aces_remaining / (cards_remaining - 1))) * 100;
+    penetration = (1 - (cards_remaining / (52 * 8))) * 100;
+
+    const ins_ev = insuranceEV();
+    const pairs_any = anyPairProbNextTwo();
+    const bet = betSuggestion(true_count);
 
     // Log Output
     if (card !== 'reset') {
         console.log('Card: ' + card);
     }
-    console.log('Count: ' + card_count + ' | Action: ' + action + ' | Cards Remaining: ' + cards_remaining + ' | Deck Penetration: ' + penetration + ' | Aces Remaining: ' + aces_remaining + ' | Tens Remaining: ' + tens_remaining + ' | True Count: ' + true_count + ' | Blackjack Odds: ' + blackjack_odds);
+    console.log('Count: ' + card_count + ' | Action: ' + action + ' | Cards Remaining: ' + cards_remaining + ' | Deck Penetration: ' + penetration.toFixed(2) + '% | Aces Remaining: ' + aces_remaining + ' | Tens Remaining: ' + tens_remaining + ' | True Count: ' + true_count.toFixed(1) + ' | Blackjack Odds: ' + blackjack_odds.toFixed(2) + '% | Insurance EV (Ace up only): ' + ins_ev.toFixed(2) + '% | Any Pair (next two): ' + pairs_any.toFixed(2) + '% | Suggested Bet: $' + bet.suggested);
 
     // Update the DOM
 
@@ -173,8 +227,34 @@ function count(card) {
         document.getElementById('blackjack-odds').classList.add('text-danger');
     }
 
+    // Insurance EV (only applies if dealer shows Ace)
+    if (document.getElementById('insurance-ev')) {
+        $("#insurance-ev").html(ins_ev.toFixed(2) + '%');
+        if (ins_ev >= 0) {
+            document.getElementById('insurance-ev').classList.add('text-success');
+            document.getElementById('insurance-ev').classList.remove('text-danger');
+        } else {
+            document.getElementById('insurance-ev').classList.add('text-danger');
+            document.getElementById('insurance-ev').classList.remove('text-success');
+        }
+    }
+
+    // Any Pair probability for first two player cards
+    if (document.getElementById('pairs-any')) {
+        $("#pairs-any").html(pairs_any.toFixed(2) + '%');
+    }
+
+    // Suggested bet
+    if (document.getElementById('suggested-bet')) {
+        $("#suggested-bet").html('$' + bet.suggested);
+        // Show current estimated edge
+        if (document.getElementById('edge-estimate')) {
+            $("#edge-estimate").html(bet.edgePct.toFixed(2) + '%');
+        }
+    }
+
     // True Count
-    $("#true-count").html(Math.round(true_count));
+    $("#true-count").html(true_count.toFixed(1));
 
     // Extra Cards Remaining
     $("#twos-remaining").html(twos_remaining);

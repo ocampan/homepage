@@ -13,6 +13,8 @@
 .stats-htpasswd
 .usermin/
 .virtualmin-src
+.DS_Store
+*/.DS_Store
 Maildir/
 awstats/
 cgi-bin/

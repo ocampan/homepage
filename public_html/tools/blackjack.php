@@ -121,6 +121,33 @@ include '../inc/nav.php';
             </div>
 
             <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <h5 class="card-title">Insurance EV (Ace up)</h5>
+                                <h1 class="card-text" id="current-deck"><span id="insurance-ev"></span></h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <h5 class="card-title">Suggested Bet</h5>
+                                <h1 class="card-text"><span id="suggested-bet"></span></h1>
+                                <p class="text-muted mb-0">Edge est.: <span id="edge-estimate"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
                 <div class="card bg-light">
                     <div class="card-body text-muted">
                         <div class="row">

@@ -15,10 +15,9 @@ include '../inc/nav.php';
             <div class="col-6 mx-auto text-center alert alert-secondary">
                 <div class="row">
                     <div class="col text-center">
-
                         <?php
                         if (isset($_GET['d'])) {
-                        $date = filter_input(INPUT_GET, 'd', FILTER_SANITIZE_STRING);
+                        $date = filter_input(INPUT_GET, 'd');
                         $result = file_get_contents("https://www.bankofcanada.ca/valet/observations/FXUSDCAD?start_date=$date&end_date=$date");
                         $rate = json_decode($result, true);
                         @$rate = $rate["observations"][0]["FXUSDCAD"]["v"];
@@ -27,9 +26,29 @@ include '../inc/nav.php';
                             <p><strong>Rate on <?= $date; ?>:</strong><br><?= $rate; ?></p>
                             <?php
                         } else {
-                            ?>
-                            <p><strong>ERROR!</p>
-                            <?php
+                            $date = date('Y-m-d', strtotime($date) - 1);
+                            $result = file_get_contents("https://www.bankofcanada.ca/valet/observations/FXUSDCAD?start_date=$date&end_date=$date");
+                            $rate = json_decode($result, true);
+                            @$rate = $rate["observations"][0]["FXUSDCAD"]["v"];
+                            if (is_numeric($rate)) {
+                                ?>
+                                <p><strong>Rate on <?= $date; ?>:</strong><br><?= $rate; ?></p>
+                                <?php
+                            } else {
+                                $date = date('Y-m-d', strtotime($date) - 1);
+                                $result = file_get_contents("https://www.bankofcanada.ca/valet/observations/FXUSDCAD?start_date=$date&end_date=$date");
+                                $rate = json_decode($result, true);
+                                @$rate = $rate["observations"][0]["FXUSDCAD"]["v"];
+                                if (is_numeric($rate)) {
+                                    ?>
+                                    <p><strong>Rate on <?= $date; ?>:</strong><br><?= $rate; ?></p>
+                                    <?php
+                                } else {
+                                    ?>
+                                    <p><strong>ERROR!</p>
+                                    <?php
+                                }
+                            }
                         } ?>
                     </div>
                 </div>
@@ -73,7 +92,6 @@ include '../inc/nav.php';
         <?php
         }
         ?>
-        </div>
     </section>
 <?php
 include '../inc/footer.php';
