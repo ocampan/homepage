@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+    <meta name="description" content="{{ site.description | escape }}">
+    {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{{ site.title | escape }}">
+    <meta property="og:description" content="{{ site.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ site.legal_name | jsonify }},
+        "url": {{ '/' | absolute_url | jsonify }},
+        "email": {{ site.email | jsonify }}
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Ocampan Holdings home">
+        {% include diamond.svg %}
+        <span>OCAMPAN<span class="brand-subtitle">HOLDINGS CORPORATION</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/#about' | relative_url }}">About</a>
+        <a href="{{ '/#contact' | relative_url }}">Get in touch <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer class="site-footer wrap">
+      <a class="footer-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.legal_name | escape }}.</p>
+      <a href="{{ '/#top' | relative_url }}">Back to top <span aria-hidden="true">&#8593;</span></a>
+    </footer>
+  </body>
+</html>

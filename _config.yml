@@ -1,0 +1,20 @@
+title: Ocampan Holdings
+legal_name: Ocampan Holdings Corporation
+description: "A long-term perspective. Ocampan Holdings Corporation is a privately held holding company focused on building lasting value."
+email: hello@ocampan.com
+url: https://www.ocampan.com
+baseurl: ""
+lang: en-CA
+source: site
+destination: _site
+timezone: America/Edmonton
+encoding: utf-8
+strict_front_matter: true
+liquid:
+  error_mode: strict
+  strict_filters: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

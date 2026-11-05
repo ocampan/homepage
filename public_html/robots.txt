@@ -1,7 +1,0 @@
-User-agent: *
-Disallow: /icon/
-Disallow: /stats/
-Disallow: /tools/
-Disallow: /awstats-icon
-Disallow: /awstatsicons
-Disallow: /roundcube
